@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drei Richtungen für die Werkstatt-Website</title>
+<meta name="description" content="Drei Entwürfe für die Startseite einer Kfz-Werkstatt zum Vergleichen: Nachtschicht, Meisterstück und Präzision.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B1F23'/%3E%3Cpath d='M14 48V16h7l11 17 11-17h7v32h-7V29L32 44 21 29v19z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ECEBE7">
+<link rel="preload" href="assets/fonts/big-shoulders-display-normal-600-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/public-sans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Public Sans";src:url(assets/fonts/public-sans-normal-400-700.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Big Shoulders";src:url(assets/fonts/big-shoulders-display-normal-600-900.woff2) format("woff2");font-weight:600 900;font-display:swap}
+:root{--grund:#ECEBE7;--flaeche:#FFFFFF;--tinte:#1B1F23;--grau:#5C6268;--linie:#D3D1CB;--m:clamp(18px,4.5vw,56px);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--tinte);font:400 1.0625rem/1.6 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid #C2410C;outline-offset:3px}
+.kopf{max-width:1320px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--m) clamp(24px,4vw,40px)}
+h1{margin:0;font:800 clamp(2.6rem,7vw,5rem)/.92 "Big Shoulders",Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;max-width:14em}
+.kopf p{margin:18px 0 0;max-width:40em;color:var(--grau);font-size:1.125rem}
+.liste{max-width:1320px;margin:0 auto;padding:0 var(--m);display:grid;gap:20px;list-style:none}
+@media (min-width:900px){.liste{grid-template-columns:repeat(3,1fr)}}
+.eintrag{background:var(--flaeche);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--linie)}
+.eintrag img{aspect-ratio:8/5;object-fit:cover;width:100%}
+.eintrag-text{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.eintrag h2{margin:0;font:800 2.1rem/1 "Big Shoulders",Impact,sans-serif;text-transform:uppercase}
+.eintrag .art{font-weight:600}
+.eintrag p{margin:0;color:var(--grau)}
+.knopf{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:6px;background:var(--tinte);color:#fff;text-decoration:none;font-weight:700}
+@media (hover:hover){.knopf:hover{background:#3A4148}}
+.fuss{max-width:1320px;margin:0 auto;padding:32px var(--m) 48px;color:var(--grau);font-size:.9375rem;display:grid;gap:10px}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <h1>Drei Richtungen für die Werkstatt-Website</h1>
+  <p>Dieselbe erfundene Werkstatt, dreimal anders gedacht. Alle drei funktionieren am Handy, brauchen kein Cookie-Banner und laden Schriften und Code vom eigenen Server. Schaut sie euch am besten auf dem Handy an und entscheidet, welche Richtung wir ausbauen.</p>
+</header>
+<main>
+  <ul class="liste">
+    <li class="eintrag">
+      <img src="assets/img/vorschau-a.webp" width="960" height="600" alt="Vorschau Entwurf A: dunkle Startseite mit großer Überschrift über einer Werkstatthalle am Abend">
+      <div class="eintrag-text">
+        <h2>Nachtschicht</h2>
+        <p class="art">Entwurf A: dunkel, filmisch, spektakulär</p>
+        <p>Beim Laden fährt ein Rolltor hoch und gibt die Halle frei. Die Leistungen ziehen beim Scrollen seitlich vorbei, im Ablauf wechselt das Bild mit jedem Schritt. Für Werkstätten, die auffallen wollen.</p>
+        <a class="knopf" href="a/">Entwurf A ansehen</a>
+      </div>
+    </li>
+    <li class="eintrag">
+      <img src="assets/img/vorschau-b.webp" width="960" height="600" alt="Vorschau Entwurf B: helle Startseite mit Überschrift in Serifenschrift und Hallenfoto">
+      <div class="eintrag-text">
+        <h2>Meisterstück</h2>
+        <p class="art">Entwurf B: hell, warm, handwerklich</p>
+        <p>Der Meister steht mit seiner Unterschrift für den Festpreis, die Preise hängen wie ein Aushang an der Wand. Ruhig und vertrauensvoll, gut lesbar auch für ältere Kunden.</p>
+        <a class="knopf" href="b/">Entwurf B ansehen</a>
+      </div>
+    </li>
+    <li class="eintrag">
+      <img src="assets/img/vorschau-c.webp" width="960" height="600" alt="Vorschau Entwurf C: helle Startseite mit Preisrechner und Bremsenfoto mit Maßlinien">
+      <div class="eintrag-text">
+        <h2>Präzision</h2>
+        <p class="art">Entwurf C: klar, technisch, schnell</p>
+        <p>Der Preisrechner steht ganz oben: Arbeit und Auto wählen, Festpreis, Dauer und freie Termine sehen. Auf dem Foto liegen Maßlinien wie auf einer technischen Zeichnung.</p>
+        <a class="knopf" href="c/">Entwurf C ansehen</a>
+      </div>
+    </li>
+  </ul>
+</main>
+<footer class="fuss">
+  <p>Zum Vergleich: <a href="https://oezcelik42.github.io/Werkstatt-Demo-/">die bisherige Demo</a> mit der vollständigen Buchungsstrecke. Die Buttons „Termin buchen“ in den Entwürfen führen dorthin.</p>
+  <p>Alle Namen, Preise, Zeiten und Termine sind Beispiele einer erfundenen Werkstatt, die Fotos sind KI-generiert. Die Seiten sind für Suchmaschinen gesperrt.</p>
+</footer>
+</body>
+</html>

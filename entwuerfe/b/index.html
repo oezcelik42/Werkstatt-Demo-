@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="de" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musterwerkstatt, Kfz-Meisterbetrieb in Rüsselsheim · Entwurf B</title>
+<meta name="description" content="Entwurf B „Meisterstück“: Kfz-Meisterbetrieb in Rüsselsheim. Erst der Preis, dann die Arbeit. Erfundene Werkstatt mit Beispielwerten.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231E4636'/%3E%3Cpath d='M14 48V16h7l11 17 11-17h7v32h-7V29L32 44 21 29v19z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#E2E4DF">
+<link rel="preload" href="../assets/fonts/zilla-slab-normal-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/img/inspektion.webp" imagesrcset="../assets/img/inspektion-640.webp 640w, ../assets/img/inspektion.webp 960w" imagesizes="(min-width:960px) 45vw, 100vw" fetchpriority="high">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<style>
+@font-face{font-family:"Zilla Slab";src:url(../assets/fonts/zilla-slab-normal-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Zilla Slab";src:url(../assets/fonts/zilla-slab-normal-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Atkinson Next";src:url(../assets/fonts/atkinson-hyperlegible-next-normal-400-700.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Muellerhoff";src:url(../assets/fonts/herr-von-muellerhoff-normal-400.woff2) format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --beton:#E2E4DF; --kalk:#F5F6F3; --tinte:#17231E; --gruen:#1E4636; --gruen-hell:#285C46;
+  --messing:#9C7A45; --messing-hell:#E6D3AE; --stein:#555A53; --linie:#C8CBC3; --creme:#F2EFE8;
+  --f-slab:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;
+  --f-text:"Atkinson Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-hand:"Muellerhoff","Brush Script MT",cursive;
+  --m:clamp(18px,4.5vw,64px);
+  --t-klein:.9375rem; --t-text:1.125rem; --t-lead:clamp(1.2rem,1.55vw,1.4rem);
+  --t-h1:clamp(2.4rem,6.4vw,4.85rem); --t-h2:clamp(2.05rem,4.6vw,3.6rem);
+  --leiste:0px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:var(--beton);color:var(--tinte);font:400 var(--t-text)/1.62 var(--f-text);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--f-slab);font-weight:700;line-height:1.04;letter-spacing:-.012em;text-wrap:balance}
+p,figure,blockquote{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gruen);color:#fff;padding:12px 16px;font-weight:700;text-decoration:none;border-radius:6px}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--messing);outline-offset:3px}
+
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:8px;font:700 1.0625rem/1.1 var(--f-text);text-decoration:none;border:0;cursor:pointer;transition:transform .14s ease,background-color .2s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.knopf:active{transform:scale(.97)}
+.knopf-gruen{background:var(--gruen);color:#fff}
+.knopf-rand{background:transparent;color:var(--tinte);box-shadow:inset 0 0 0 2px var(--tinte)}
+@media (hover:hover){.knopf-gruen:hover{background:var(--gruen-hell)}.knopf-rand:hover{background:var(--tinte);color:var(--kalk)}}
+
+/* Kopf */
+.kopf{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:12px var(--m);padding-top:max(12px,env(safe-area-inset-top));background:rgba(226,228,223,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s ease}
+.kopf.gescrollt{border-bottom-color:var(--linie)}
+.marke{display:flex;flex-direction:column;text-decoration:none;margin-right:auto;line-height:1.1}
+.marke-name{font:700 1.55rem/1 var(--f-slab)}
+.marke-zusatz{font-size:.8125rem;color:var(--stein);margin-top:3px}
+.haupt{display:none}
+.haupt ul{display:flex;gap:26px}
+.haupt a{text-decoration:none;font-weight:700;font-size:1rem;padding:10px 0}
+.haupt a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--messing)}
+.kopf .knopf{min-height:46px;padding:0 18px;font-size:1rem}
+.kopf-termin{display:none}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;min-height:46px;display:flex;align-items:center;padding:0 16px;border-radius:8px;box-shadow:inset 0 0 0 2px var(--tinte);font-weight:700}
+.menu summary::-webkit-details-marker{display:none}
+.menu[open] summary{background:var(--tinte);color:var(--kalk)}
+.menu ul{position:absolute;right:0;top:calc(100% + 8px);min-width:220px;background:var(--kalk);border:1px solid var(--linie);border-radius:10px;padding:8px;box-shadow:0 18px 40px -18px rgba(23,35,30,.35)}
+.menu a{display:block;padding:12px 14px;text-decoration:none;font-weight:700;border-radius:6px}
+.menu a:hover{background:var(--beton)}
+@media (min-width:960px){.haupt{display:block}.menu{display:none}.kopf-termin{display:inline-flex}}
+
+/* Hero */
+.hero{display:grid;gap:28px;padding:20px var(--m) 0;max-width:1440px;margin:0 auto}
+.hero-bild{order:-1;position:relative}
+.hero-bild img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%;border-radius:12px}
+.hero-bild figcaption{margin-top:10px;font-size:.8125rem;color:var(--stein)}
+.hero h1{font-size:var(--t-h1);max-width:12em;hyphens:manual}
+.hero .lead{margin-top:20px;font-size:var(--t-lead);max-width:31em}
+.aktionen{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-fakten{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:var(--stein);font-size:var(--t-klein)}
+.hero-fakten li{display:flex;align-items:center;gap:8px}
+.hero-fakten li::before{content:"";width:16px;height:16px;flex:none;background:var(--gruen);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (min-width:960px){
+  .hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(40px,5vw,88px);align-items:center;padding-top:clamp(36px,5vw,72px)}
+  .hero-bild{order:0}
+  .hero-bild img{aspect-ratio:4/5;object-position:58% 50%}
+}
+
+/* Abschnitte */
+.sek{padding:clamp(76px,9vw,132px) var(--m) 0}
+main{padding-bottom:clamp(76px,9vw,132px)}
+.sek-kopf{max-width:1440px;margin:0 auto clamp(30px,4vw,52px)}
+.sek h2{font-size:var(--t-h2);max-width:16em}
+.sek-kopf p{margin-top:14px;max-width:34em;color:var(--stein);font-size:var(--t-lead)}
+
+/* Versprechen */
+.versprechen{margin-top:clamp(76px,9vw,132px);background:var(--gruen);color:var(--creme);padding:clamp(64px,9vw,128px) var(--m)}
+.vers-innen{max-width:1100px;margin:0 auto;display:grid;gap:34px}
+.versprechen blockquote p{font:500 clamp(1.55rem,3.3vw,2.55rem)/1.28 var(--f-slab);letter-spacing:-.005em;max-width:26em;text-wrap:pretty}
+.unterschrift{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 28px}
+.hand{font:400 clamp(3.6rem,8vw,6.25rem)/1 var(--f-hand);color:var(--messing-hell);padding:0 .2em 0 .05em;margin-bottom:-.12em;display:inline-block;clip-path:inset(-30% -10% -30% -5%)}
+.js .versprechen.wartet .hand{clip-path:inset(-30% 100% -30% -5%)}
+.js .versprechen.ist-sichtbar .hand{transition:clip-path 1.9s cubic-bezier(.55,.1,.35,1) .15s}
+.wer{font-size:var(--t-klein);color:#D9E3DC}
+.wer strong{color:var(--creme)}
+@media (prefers-reduced-motion:reduce){.js .versprechen.wartet .hand{clip-path:inset(-30% -10% -30% -5%)}}
+
+/* Leistungen in Reihen */
+.reihen{max-width:1440px;margin:0 auto;display:grid;gap:clamp(48px,7vw,96px)}
+.reihe{display:grid;gap:22px}
+.reihe img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.reihe h3{font-size:clamp(1.75rem,3.4vw,2.6rem)}
+.reihe-text p{margin-top:12px;max-width:30em}
+.eckdaten{display:flex;gap:34px;margin:22px 0 24px;padding:0}
+.eckdaten dt{font-size:.8125rem;color:var(--stein)}
+.eckdaten dd{margin:2px 0 0;font:700 clamp(1.6rem,3vw,2.1rem)/1.1 var(--f-slab);color:var(--gruen)}
+@media (min-width:860px){
+  .reihe{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
+  .reihe:nth-child(even) img{order:2}
+}
+
+/* Preisaushang */
+.aushang{max-width:960px;margin:0 auto;background:var(--kalk);border:1px solid var(--linie);border-radius:6px;padding:clamp(26px,5vw,60px);position:relative;box-shadow:0 1px 0 rgba(23,35,30,.04),0 22px 50px -30px rgba(23,35,30,.35)}
+.aushang::before,.aushang::after{content:"";position:absolute;top:16px;width:12px;height:12px;border-radius:50%;background:var(--messing);box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.aushang::before{left:16px}.aushang::after{right:16px}
+.aushang h2{font-size:var(--t-h2)}
+.aushang-kopf p{margin-top:12px;color:var(--stein);max-width:34em}
+.aushang table{width:100%;border-collapse:collapse;margin-top:30px}
+.aushang th{text-align:left;font-size:.8125rem;color:var(--stein);font-weight:700;padding-bottom:8px}
+.aushang th:last-child,.aushang td:last-child{text-align:right}
+.aushang td{padding:11px 0;vertical-align:baseline}
+.leader{display:flex;align-items:baseline;font-weight:700}
+.leader::after{content:"";flex:1;min-width:20px;border-bottom:2px dotted #B9B2A6;margin:0 12px;transform:translateY(-5px)}
+.aushang .dauer{color:var(--stein);white-space:nowrap;padding-right:16px;font-size:var(--t-klein)}
+.aushang .betrag{font:700 1.35rem/1 var(--f-slab);white-space:nowrap}
+.aushang .ab{font-size:.8125rem;color:var(--stein);margin-right:5px;font-weight:400}
+.aushang-fuss{margin-top:22px;color:var(--stein);font-size:var(--t-klein);display:grid;gap:4px}
+@media (max-width:560px){.aushang .dauer,.aushang .dauer-spalte{display:none}}
+
+/* Bewertungen und Erinnerung */
+.doppel{max-width:1440px;margin:0 auto;display:grid;gap:56px}
+@media (min-width:960px){.doppel{grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,96px)}}
+.doppel h2{font-size:clamp(2rem,4vw,3rem)}
+.doppel > div > p{margin-top:12px;color:var(--stein);max-width:32em}
+.platzhalter{margin-top:26px;display:grid;gap:12px}
+.platzhalter li{background:var(--kalk);border-radius:10px;padding:18px;border:1px solid var(--linie)}
+.sterne{font-size:18px;letter-spacing:3px;line-height:1;margin-bottom:12px;color:#CFCAC2}
+.linie{height:10px;border-radius:5px;background:#E2DDD5;margin-top:8px}
+.linie.kurz{width:58%}
+.entwurf-notiz{margin-top:18px;padding:14px 16px;border:2px dashed var(--messing);border-radius:10px;color:#6E5530;font-size:var(--t-klein);max-width:36em}
+.karte-gruen{background:var(--kalk);border:1px solid var(--linie);border-radius:14px;padding:clamp(24px,4vw,44px)}
+.formular{margin-top:24px;display:grid;gap:18px;max-width:30em}
+.feld{display:grid;gap:8px}
+.feld label{font-weight:700}
+.feld input,.feld select{font:inherit;color:var(--tinte);background:#fff;border:2px solid var(--linie);border-radius:8px;min-height:54px;padding:0 14px;width:100%}
+.feld input:focus,.feld select:focus{border-color:var(--gruen)}
+.check{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-size:1rem}
+.check input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--gruen)}
+.status{min-height:1.6em;font-weight:700}
+.status.ok{color:var(--gruen)}
+.status.fehler{color:#A1301F}
+
+/* Danach */
+.danach-liste{max-width:1440px;margin:0 auto;display:grid;gap:30px}
+@media (min-width:860px){.danach-liste{grid-template-columns:repeat(3,1fr);gap:clamp(30px,4vw,60px)}}
+.danach-liste li{border-top:3px solid var(--gruen);padding-top:18px}
+.danach-liste h3{font-size:1.65rem}
+.danach-liste p{margin-top:10px;color:var(--stein);max-width:26em}
+.danach-liste .preis{display:block;margin-top:12px;font:700 1.35rem/1 var(--f-slab);color:var(--gruen)}
+
+/* FAQ */
+.faq-liste{max-width:880px;margin:0 auto}
+.faq .sek-kopf{max-width:880px}
+.faq-liste details{border-top:1px solid var(--linie)}
+.faq-liste details:last-child{border-bottom:1px solid var(--linie)}
+.faq-liste summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-weight:700;font-size:1.15rem}
+.faq-liste summary::-webkit-details-marker{display:none}
+.faq-liste summary::after{content:"";flex:none;width:22px;height:22px;background:var(--gruen);-webkit-mask:linear-gradient(#000,#000) center/100% 2.5px no-repeat,linear-gradient(#000,#000) center/2.5px 100% no-repeat;mask:linear-gradient(#000,#000) center/100% 2.5px no-repeat,linear-gradient(#000,#000) center/2.5px 100% no-repeat;transition:transform .25s ease}
+.faq-liste details[open] summary::after{transform:rotate(45deg)}
+.faq-liste details p{padding:0 0 22px;max-width:42em}
+
+/* Anfahrt */
+.anfahrt-raster{max-width:1440px;margin:0 auto;display:grid;gap:30px;background:var(--kalk);border:1px solid var(--linie);border-radius:14px;padding:clamp(24px,4vw,48px)}
+@media (min-width:860px){.anfahrt-raster{grid-template-columns:repeat(3,1fr)}}
+.anfahrt address{font-style:normal;font-size:1.2rem;line-height:1.5}
+.anfahrt dl{margin:0;display:grid;gap:10px}
+.anfahrt dt{color:var(--stein);font-size:var(--t-klein)}
+.anfahrt dd{margin:0;font-weight:700}
+.anfahrt .weg p{margin-bottom:18px}
+.tel-zeile{max-width:1440px;margin:28px auto 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px}
+.tel-zeile a{font:700 clamp(2.4rem,7vw,4.8rem)/1 var(--f-slab);text-decoration:none;color:var(--gruen);white-space:nowrap}
+.tel-zeile span{color:var(--stein)}
+
+/* Fuß */
+.fuss{padding:40px var(--m) calc(40px + var(--leiste));border-top:1px solid var(--linie);color:var(--stein);font-size:var(--t-klein)}
+.fuss-innen{max-width:1440px;margin:0 auto;display:grid;gap:14px}
+.fuss nav{display:flex;flex-wrap:wrap;gap:22px}
+.fuss a{color:var(--tinte)}
+
+.leiste{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:10px var(--m) max(10px,env(safe-area-inset-bottom));background:rgba(247,246,243,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linie)}
+.leiste .knopf{min-height:50px;padding:0 14px}
+@media (max-width:959px){:root{--leiste:76px}}
+@media (min-width:960px){.leiste{display:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoRepair","name":"Musterwerkstatt","description":"Kfz-Meisterbetrieb in Rüsselsheim (erfundenes Beispiel)","telephone":"+49 6142 000000","address":{"@type":"PostalAddress","streetAddress":"Beispielstraße 1","postalCode":"65428","addressLocality":"Rüsselsheim am Main","addressCountry":"DE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:30","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"13:00"}],"priceRange":"€€"}
+</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf" id="kopf">
+  <a class="marke" href="#top"><span class="marke-name">Musterwerkstatt</span><span class="marke-zusatz">Kfz-Meisterbetrieb in Rüsselsheim</span></a>
+  <nav class="haupt" aria-label="Hauptmenü">
+    <ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#preise">Preise</a></li><li><a href="#versprechen">Über uns</a></li><li><a href="#anfahrt">Anfahrt</a></li></ul>
+  </nav>
+  <a class="knopf knopf-gruen kopf-termin" href="https://oezcelik42.github.io/Werkstatt-Demo-/#termin">Termin buchen</a>
+  <details class="menu">
+    <summary>Menü</summary>
+    <ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#preise">Preise</a></li><li><a href="#versprechen">Über uns</a></li><li><a href="#anfahrt">Anfahrt</a></li></ul>
+  </details>
+</header>
+
+<main id="inhalt">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="hero-text">
+      <h1 id="h1">Erst der Preis, dann der Schrauben&shy;schlüssel.</h1>
+      <p class="lead">Kfz-Meisterbetrieb in Rüsselsheim. Sie kennen den Preis, bevor wir anfangen. Wird es mehr, rufen wir an und warten auf Ihr Okay.</p>
+      <div class="aktionen">
+        <a class="knopf knopf-gruen" href="https://oezcelik42.github.io/Werkstatt-Demo-/#termin">Termin buchen</a>
+        <a class="knopf knopf-rand" href="tel:+496142000000">06142 000 000 anrufen</a>
+      </div>
+      <ul class="hero-fakten"><li>Seit 1998 in Rüsselsheim</li><li>Ersatzwagen nach Absprache</li><li>Samstags bis 13 Uhr</li></ul>
+    </div>
+    <figure class="hero-bild">
+      <img src="../assets/img/inspektion.webp" srcset="../assets/img/inspektion-640.webp 640w, ../assets/img/inspektion.webp 960w" sizes="(min-width:960px) 45vw, 100vw" width="960" height="640" alt="Helle Werkstatthalle mit Holzwand, ein Auto steht auf der Hebebühne" fetchpriority="high">
+      <figcaption>Unsere Halle in Rüsselsheim. Beispielfoto, KI-generiert.</figcaption>
+    </figure>
+  </section>
+
+  <section class="versprechen wartet" id="versprechen" aria-labelledby="h-vers">
+    <div class="vers-innen">
+      <h2 id="h-vers" class="sr-only">Unser Versprechen</h2>
+      <blockquote><p>„Ärger entsteht selten durch die Reparatur. Er entsteht durch die Überraschung auf der Rechnung. Deshalb hören Sie den Preis vorher von uns, und wird es mehr, rufe ich Sie an.“</p></blockquote>
+      <div class="unterschrift"><span class="hand" aria-hidden="true">Max Mustermann</span><p class="wer"><strong>Max Mustermann</strong>, Kfz-Meister und Inhaber</p></div>
+    </div>
+  </section>
+
+  <section class="sek leistungen" id="leistungen" aria-labelledby="h-leist">
+    <div class="sek-kopf"><h2 id="h-leist">Was wir am häufigsten für Sie tun</h2><p>Mit Festpreis ab und ehrlicher Dauer. Alles andere steht im Preisaushang weiter unten.</p></div>
+    <div class="reihen">
+      <article class="reihe">
+        <img src="../assets/img/hero.webp" srcset="../assets/img/hero-640.webp 640w, ../assets/img/hero.webp 1376w" sizes="(min-width:860px) 52vw, 100vw" width="1376" height="768" loading="lazy" alt="Werkstatthalle mit einem Auto auf der Hebebühne">
+        <div class="reihe-text"><h3>Inspektion nach Herstellervorgabe</h3><p>Mit Stempel im Serviceheft, Ihre Herstellergarantie bleibt erhalten. Was wir dabei finden, besprechen wir, bevor wir es reparieren.</p>
+          <dl class="eckdaten"><div><dt>Preis</dt><dd>ab 149 €</dd></div><div><dt>Dauer</dt><dd>etwa 2 Std.</dd></div></dl>
+          <a class="knopf knopf-rand" href="https://oezcelik42.github.io/Werkstatt-Demo-/#termin">Inspektion buchen</a></div>
+      </article>
+      <article class="reihe">
+        <img src="../assets/img/bremsen.webp" srcset="../assets/img/bremsen-640.webp 640w, ../assets/img/bremsen.webp 960w" sizes="(min-width:860px) 52vw, 100vw" width="960" height="640" loading="lazy" alt="Gelochte Bremsscheibe mit Bremssattel">
+        <div class="reihe-text"><h3>Bremsen</h3><p>Beläge und Scheiben, auf Wunsch mit Bremsflüssigkeit. Danach fahren wir eine Runde zur Probe.</p>
+          <dl class="eckdaten"><div><dt>Preis</dt><dd>ab 159 €</dd></div><div><dt>Dauer</dt><dd>etwa 90 Min.</dd></div></dl>
+          <a class="knopf knopf-rand" href="https://oezcelik42.github.io/Werkstatt-Demo-/#termin">Bremsen buchen</a></div>
+      </article>
+      <article class="reihe">
+        <img src="../assets/img/raeder.webp" srcset="../assets/img/raeder-640.webp 640w, ../assets/img/raeder.webp 960w" sizes="(min-width:860px) 52vw, 100vw" width="960" height="640" loading="lazy" alt="Mechaniker wechselt ein Rad mit dem Schlagschrauber">
+        <div class="reihe-text"><h3>Räder und Reifen</h3><p>Wechsel mit Drehmomentschlüssel und Luftdruck-Check. Ihre Reifen lagern wir gern bis zur nächsten Saison ein.</p>
+          <dl class="eckdaten"><div><dt>Preis</dt><dd>29 €</dd></div><div><dt>Dauer</dt><dd>etwa 30 Min.</dd></div></dl>
+          <a class="knopf knopf-rand" href="https://oezcelik42.github.io/Werkstatt-Demo-/#termin">Räderwechsel buchen</a></div>
+      </article>
+      <article class="reihe">
+        <img src="../assets/img/oel.webp" srcset="../assets/img/oel-640.webp 640w, ../assets/img/oel.webp 960w" sizes="(min-width:860px) 52vw, 100vw" width="960" height="640" loading="lazy" alt="Ölmessstab wird aus dem Motor gezogen">
+        <div class="reihe-text"><h3>Ölwechsel</h3><p>Öl mit Freigabe für Ihr Auto, neuer Filter, Service-Anzeige zurückgesetzt. Sie können dabei warten.</p>
+          <dl class="eckdaten"><div><dt>Preis</dt><dd>ab 89 €</dd></div><div><dt>Dauer</dt><dd>etwa 45 Min.</dd></div></dl>
+          <a class="knopf knopf-rand" href="https://oezcelik42.github.io/Werkstatt-Demo-/#termin">Ölwechsel buchen</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sek preise" id="preise" aria-labelledby="h-preise">
+    <div class="aushang">
+      <div class="aushang-kopf"><h2 id="h-preise">Preisaushang</h2><p>Festpreise mit Arbeit und Mehrwertsteuer. Teile und Öl richten sich nach Ihrem Auto, den Betrag nennen wir vorher.</p></div>
+      <table>
+        <caption class="sr-only">Festpreise und Dauer der Arbeiten</caption>
+        <thead><tr><th scope="col">Arbeit</th><th scope="col" class="dauer-spalte">Dauer</th><th scope="col">Preis</th></tr></thead>
+        <tbody>
+          <tr><td><span class="leader">Ölwechsel</span></td><td class="dauer">45 Min.</td><td><span class="ab">ab</span><span class="betrag">89 €</span></td></tr>
+          <tr><td><span class="leader">Räderwechsel</span></td><td class="dauer">30 Min.</td><td><span class="betrag">29 €</span></td></tr>
+          <tr><td><span class="leader">Reifen einlagern, pro Saison</span></td><td class="dauer">10 Min.</td><td><span class="betrag">39 €</span></td></tr>
+          <tr><td><span class="leader">Inspektion</span></td><td class="dauer">2 Std.</td><td><span class="ab">ab</span><span class="betrag">149 €</span></td></tr>
+          <tr><td><span class="leader">HU mit Vorab-Check</span></td><td class="dauer">1 Std.</td><td><span class="ab">ab</span><span class="betrag">149 €</span></td></tr>
+          <tr><td><span class="leader">Bremsbeläge vorne</span></td><td class="dauer">90 Min.</td><td><span class="ab">ab</span><span class="betrag">159 €</span></td></tr>
+          <tr><td><span class="leader">Klimaservice</span></td><td class="dauer">1 Std.</td><td><span class="ab">ab</span><span class="betrag">99 €</span></td></tr>
+          <tr><td><span class="leader">Fehlerdiagnose</span></td><td class="dauer">30 Min.</td><td><span class="betrag">49 €</span></td></tr>
+          <tr><td><span class="leader">Achsvermessung</span></td><td class="dauer">1 Std.</td><td><span class="ab">ab</span><span class="betrag">79 €</span></td></tr>
+        </tbody>
+      </table>
+      <div class="aushang-fuss"><p>Zahnriemen, Kupplung, Auspuff: kostenloser Kostenvoranschlag.</p><p>Alle Preise sind Beispielwerte einer erfundenen Werkstatt.</p></div>
+    </div>
+  </section>
+
+  <section class="sek vertrauen" aria-label="Bewertungen und Erinnerung">
+    <div class="doppel">
+      <div>
+        <h2>Was Kunden über uns schreiben</h2>
+        <p>Die Bewertungen aus Google, ungefiltert und immer aktuell.</p>
+        <ul class="platzhalter" aria-hidden="true">
+          <li><div class="sterne">★★★★★</div><div class="linie"></div><div class="linie kurz"></div></li>
+          <li><div class="sterne">★★★★★</div><div class="linie"></div><div class="linie"></div><div class="linie kurz"></div></li>
+        </ul>
+        <p class="entwurf-notiz">Hinweis für den Inhaber: Hier erscheinen Ihre echten Google-Bewertungen, automatisch eingebunden. Im Entwurf zeigen wir bewusst keine erfundenen Stimmen.</p>
+      </div>
+      <div class="karte-gruen" id="erinnerung">
+        <h2>Wir denken an Ihre HU</h2>
+        <p>Eine SMS vier Wochen vor der HU und eine vor jedem Reifenwechsel. Nicht mehr.</p>
+        <form class="formular" id="erinnerung-form" action="#erinnerung" novalidate>
+          <div class="feld"><label for="e-tel">Ihre Handynummer</label><input id="e-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="0151 2345678" required></div>
+          <div class="feld"><label for="e-monat">HU fällig im</label>
+            <select id="e-monat" name="monat"><option>Januar</option><option>Februar</option><option>März</option><option>April</option><option>Mai</option><option>Juni</option><option>Juli</option><option>August</option><option>September</option><option>Oktober</option><option>November</option><option>Dezember</option></select></div>
+          <label class="check"><input type="checkbox" name="ok" id="e-ok" required><span>Ja, schreiben Sie mir zu HU und Reifenwechsel. Abmelden geht jederzeit mit der Antwort „Stopp“.</span></label>
+          <button class="knopf knopf-gruen" type="submit">Erinnerung einrichten</button>
+          <p class="status" id="e-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sek danach" aria-labelledby="h-danach">
+    <div class="sek-kopf"><h2 id="h-danach">Nach dem Termin</h2></div>
+    <ul class="danach-liste">
+      <li><h3>Reifen einlagern</h3><p>Gewaschen, geprüft und zum nächsten Wechsel bereit. Sie müssen nichts schleppen.</p><span class="preis">39 € pro Saison</span></li>
+      <li><h3>Klima-Check im Frühjahr</h3><p>Bevor es heiß wird, prüfen wir Kältemittel und Innenraumfilter.</p><span class="preis">ab 99 €</span></li>
+      <li><h3>Licht-Test im Oktober</h3><p>Scheinwerfer und Rücklichter in fünf Minuten geprüft, ohne Termin.</p><span class="preis">kostenlos</span></li>
+    </ul>
+  </section>
+
+  <section class="sek faq" aria-labelledby="h-faq">
+    <div class="sek-kopf"><h2 id="h-faq">Häufige Fragen</h2></div>
+    <div class="faq-liste">
+      <details><summary>Kann ich warten, während Sie arbeiten?</summary><p>Bei Ölwechsel und Räderwechsel ja, Kaffee und WLAN gibt es im Wartebereich. Bei längeren Arbeiten holen Sie das Auto am Abend ab.</p></details>
+      <details><summary>Was passiert, wenn mehr kaputt ist als gedacht?</summary><p>Wir rufen Sie an, nennen den Preis und machen erst weiter, wenn Sie zustimmen.</p></details>
+      <details><summary>Bleibt die Herstellergarantie bei Ihnen erhalten?</summary><p>Ja, wenn die Inspektion nach den Vorgaben des Herstellers gemacht wird. Genau so arbeiten wir, mit Stempel im Serviceheft.</p></details>
+      <details><summary>Bekomme ich einen Ersatzwagen?</summary><p>Ja, nach Absprache. Sagen Sie es bei der Buchung dazu.</p></details>
+      <details><summary>Wo kann ich parken?</summary><p>Direkt vor der Halle, dort sind vier Plätze für Kunden reserviert.</p></details>
+    </div>
+  </section>
+
+  <section class="sek anfahrt" id="anfahrt" aria-labelledby="h-anfahrt">
+    <div class="sek-kopf"><h2 id="h-anfahrt">Anfahrt und Öffnungszeiten</h2></div>
+    <div class="anfahrt-raster">
+      <address>Musterwerkstatt<br>Beispielstraße 1<br>65428 Rüsselsheim am Main</address>
+      <dl>
+        <div><dt>Montag bis Freitag</dt><dd>7:30 bis 18:00 Uhr</dd></div>
+        <div><dt>Samstag</dt><dd>8:00 bis 13:00 Uhr</dd></div>
+      </dl>
+      <div class="weg"><p>Parken direkt vor der Halle. Vom Bahnhof Rüsselsheim sind es zehn Minuten zu Fuß.</p>
+        <a class="knopf knopf-rand" href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%BCsselsheim%20am%20Main" target="_blank" rel="noopener">Route planen</a></div>
+    </div>
+    <p class="tel-zeile"><a href="tel:+496142000000">06142 000 000</a><span>Rufen Sie an, wir sind ab 7:30 Uhr da.</span></p>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="fuss-innen">
+    <p>Entwurf B „Meisterstück“ für eine erfundene Werkstatt. Name, Zitat, Preise, Zeiten und Telefonnummer sind Beispiele, die Fotos sind KI-generiert. Die Terminbuchung öffnet die Buchungsstrecke der Demo.</p>
+    <nav aria-label="Rechtliches und Entwürfe"><a href="#top">Impressum</a><a href="#top">Datenschutz</a><a href="../">Alle Entwürfe</a></nav>
+  </div>
+</footer>
+
+<nav class="leiste" aria-label="Schnellzugriff">
+  <a class="knopf knopf-rand" href="tel:+496142000000">Anrufen</a>
+  <a class="knopf knopf-gruen" href="https://oezcelik42.github.io/Werkstatt-Demo-/#termin">Termin buchen</a>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var kopf = document.getElementById('kopf');
+  function kopfStand() { kopf.classList.toggle('gescrollt', window.scrollY > 8); }
+  kopfStand(); window.addEventListener('scroll', kopfStand, { passive: true });
+
+  var menu = document.querySelector('.menu');
+  if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.removeAttribute('open'); });
+
+  // Die Unterschrift schreibt sich, sobald das Versprechen im Bild ist
+  var vers = document.getElementById('versprechen');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) { vers.classList.remove('wartet'); }
+  else {
+    var io = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (e.isIntersecting) { vers.classList.add('ist-sichtbar'); requestAnimationFrame(function () { vers.classList.remove('wartet'); }); io.disconnect(); }
+      });
+    }, { threshold: .45 });
+    io.observe(vers);
+  }
+
+  var form = document.getElementById('erinnerung-form');
+  var status = document.getElementById('e-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = 'status';
+    var tel = form.tel.value.replace(/\s+/g, ' ').trim();
+    if (!/^\+?[0-9][0-9 ()\/-]{5,}$/.test(tel)) { status.textContent = 'Bitte geben Sie Ihre Handynummer ein, zum Beispiel 0151 2345678.'; status.classList.add('fehler'); form.tel.focus(); return; }
+    if (!form.ok.checked) { status.textContent = 'Bitte setzen Sie den Haken, damit wir Ihnen schreiben dürfen.'; status.classList.add('fehler'); form.ok.focus(); return; }
+    status.textContent = 'Eingerichtet. Wir erinnern Sie vier Wochen vor der HU im ' + form.monat.value + '. Im Entwurf wird nichts gespeichert und keine SMS verschickt.';
+    status.classList.add('ok');
+  });
+});
+</script>
+</body>
+</html>
