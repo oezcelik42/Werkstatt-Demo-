@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>PC-Ansicht der Entwürfe</title>
+<style>
+@font-face{font-family:"Sofia Sans";src:url(assets/fonts/sofia-sans-latin-wght-normal.woff2) format("woff2-variations");font-weight:1 1000;font-display:swap}
+:root{color-scheme:dark;--bg:#121314;--surface:#1f2124;--deep:#0b0c0d;--ink:#ecebe8;--soft:#a9adb3;--a:#ff5a1f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{background:var(--bg)}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.45 "Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+.leiste{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-block:calc(8px + env(safe-area-inset-top,0px)) 8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.zurueck{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:0 12px;margin-left:-12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;transition:background-color .2s}
+.zurueck:hover,.zurueck:focus-visible{background:var(--surface);outline:none}
+.zurueck svg{width:16px;height:16px}
+.wahl{display:flex;gap:6px}
+.wahl button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:700 16px/1 "Sofia Sans",sans-serif;cursor:pointer;transition:box-shadow .3s,background-color .2s}
+.wahl button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.wahl button:hover,.wahl button:focus-visible{box-shadow:0 0 0 4px rgba(236,235,232,.16);outline:none} /* taste-skill-ignore: Ring nur bei Hover und Fokus */
+.breite{margin-left:auto;color:var(--soft);font-size:15px}
+.tipp{display:none;flex-basis:100%;margin:0;color:var(--soft);font-size:15px}
+.buehne{position:relative;flex:1 1 auto;overflow:hidden;background:var(--deep)}
+#ansicht{position:absolute;top:0;left:0;width:1440px;height:100%;border:0;background:#fff;transform-origin:0 0}
+@media (orientation:portrait) and (max-width:700px){.tipp{display:block}.breite{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="leiste">
+  <a class="zurueck" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 4.5 3.5 10 9 15.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Übersicht</a>
+  <div class="wahl" role="group" aria-label="Entwurf wählen">
+    <button type="button" data-e="a" aria-pressed="true">A Nachtlicht</button>
+    <button type="button" data-e="b" aria-pressed="false">B Klartext</button>
+    <button type="button" data-e="c" aria-pressed="false">C Prüfstand</button>
+  </div>
+  <span class="breite">1440 px breit</span>
+  <p class="tipp">Hältst du das Handy quer, wird die Ansicht größer.</p>
+</header>
+<main class="buehne" id="buehne">
+  <iframe id="ansicht" src="a/index.html" title="Entwurf in PC-Breite"></iframe>
+</main>
+<script>
+{
+  // Der Entwurf wird in voller PC-Breite geladen und als Ganzes auf den Bildschirm verkleinert.
+  const W = 1440;
+  const buehne = document.getElementById('buehne');
+  const rahmen = document.getElementById('ansicht');
+  const breite = document.querySelector('.breite');
+  const knoepfe = [...document.querySelectorAll('.wahl button')];
+  const passen = () => {
+    const w = buehne.clientWidth, h = buehne.clientHeight;
+    if (!w || !h) return;
+    const s = Math.min(1, w / W);
+    rahmen.style.height = Math.ceil(h / s) + 'px';
+    rahmen.style.left = Math.round((w - W * s) / 2) + 'px';
+    rahmen.style.transform = `scale(${s})`;
+    breite.textContent = s < 1 ? `1440 px breit, auf ${Math.round(s * 100)} % verkleinert` : '1440 px breit, Originalgröße';
+  };
+  const zeige = (e) => {
+    if (!['a', 'b', 'c'].includes(e)) e = 'a';
+    knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.e === e)));
+    const ziel = e + '/index.html';
+    if (!rahmen.getAttribute('src').endsWith(ziel)) rahmen.src = ziel;
+  };
+  const beobachter = new ResizeObserver(passen);
+  beobachter.observe(buehne);
+  passen();
+  knoepfe.forEach((k) => k.addEventListener('click', () => { try { history.replaceState(null, '', '#' + k.dataset.e); } catch (_) {} zeige(k.dataset.e); }));
+  addEventListener('hashchange', () => zeige(location.hash.slice(1)));
+  zeige(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

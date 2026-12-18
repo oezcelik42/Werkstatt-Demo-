@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ortsbekannt Website-Entwürfe</title>
+<style>
+@font-face{font-family:"Sofia Sans";src:url(assets/fonts/sofia-sans-latin-wght-normal.woff2) format("woff2-variations");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans Condensed";src:url(assets/fonts/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2-variations");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2-variations");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--bg:#f4f4f2;--ink:#121314;--soft:#4d5157;--surface:#e6e6e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#27292d;--ink:#eeedea;--soft:#b9bdc3;--surface:#34373c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#27292d;--ink:#eeedea;--soft:#b9bdc3;--surface:#34373c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,dl,dd,figure,ol,ul{margin:0}
+img{display:block;width:100%;height:auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.innen{max-width:1240px;margin:0 auto}
+.kopf{padding-top:clamp(28px,4vw,56px)}
+.kopf .innen{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.vorschau{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin:0;padding:0;list-style:none}
+.vorschau a{display:block;color:var(--ink);text-decoration:none;border-radius:14px}
+.vorschau .geraet{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.vorschau a:hover .geraet,.vorschau a:focus-visible .geraet{transform:translateY(-6px)}
+.vorschau a:active .geraet{transform:translateY(-2px) scale(.98)}
+.vorschau .name{display:flex;align-items:baseline;gap:.4em;margin-top:10px;font-weight:700}
+.vorschau b{font:800 1.15em/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
+.marke{font:800 20px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.kopf h1{margin-top:clamp(28px,4vw,48px);font:800 clamp(2.4rem,1.5rem + 3.6vw,4.4rem)/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-transform:uppercase;max-width:16ch}
+.kopf .lead{margin-top:20px;max-width:60ch;font-size:clamp(1.1rem,1rem + .4vw,1.3rem);line-height:1.45}
+.stand{margin-top:14px;max-width:70ch;color:var(--soft);font-size:15px}
+.sprung{margin-top:28px}
+.sprung a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 16px;border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;transition:box-shadow .3s,transform .2s}
+.sprung a:hover,.sprung a:focus-visible{box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 12%,transparent)} /* taste-skill-ignore: Ring nur bei Hover und Fokus */
+.sprung a:active{transform:scale(.97)}
+
+.entwurf{background:var(--g);color:var(--t)}
+.entwurf .innen{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);align-items:start}
+.entwurf h2{display:flex;align-items:baseline;gap:.4em;font-size:clamp(2.2rem,1.6rem + 2.4vw,3.4rem);line-height:1}
+.buchstabe{display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--a);color:var(--at);font:800 .62em/1 "Sofia Sans Condensed",sans-serif;transform:translateY(-.12em)}
+.idee{margin-top:18px;font-size:1.08rem}
+.urteil{margin-top:24px;display:grid;gap:14px}
+.urteil div{padding:14px 16px;border-radius:14px;background:var(--f)}
+.urteil dt{font-weight:800}
+.urteil dd{margin-top:4px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.knopf{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 20px;border-radius:999px;background:var(--a);color:var(--at);font-weight:700;text-decoration:none;transition:box-shadow .35s cubic-bezier(.2,.7,.2,1),transform .2s}
+.knopf:hover,.knopf:focus-visible,.knopf.glimmt{box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 22%,transparent),0 0 30px 4px color-mix(in srgb,var(--a) 50%,transparent)} /* taste-skill-ignore: Leuchten nur bei Maus, Fokus und Finger, Kundenwunsch */
+.knopf:active{transform:scale(.97)}
+.knopf--zweit{background:var(--f);color:var(--t)}
+.knopf--zweit:hover,.knopf--zweit:focus-visible,.knopf--zweit.glimmt{box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 20%,transparent),0 0 26px 2px color-mix(in srgb,var(--a) 35%,transparent)} /* taste-skill-ignore: Leuchten nur bei Maus, Fokus und Finger, Kundenwunsch */
+:focus-visible{outline:3px solid var(--a,#ff5a1f);outline-offset:3px}
+.bilder{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.bilder figure:first-child{grid-row:span 2}
+.geraet{display:block;padding:clamp(4px,.45vw,6px);border-radius:11px;background:var(--rahmen,#121314)}
+.geraet img{border-radius:6px;background:var(--f,#e6e6e2)}
+.geraet--handy{border-radius:clamp(15px,1.6vw,22px)}
+.geraet--handy img{border-radius:clamp(10px,1.1vw,16px)}
+.bilder figcaption{margin-top:6px;font-size:14px;opacity:.78}
+
+#a{--rahmen:#2b2822;--g:#0d0c0a;--t:#ecebe8;--a:#e3a548;--at:#1b1306;--f:#1c1a15;--f2:#3a362e}
+#a h2 span.name{font:400 1.15em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+#b{--rahmen:#121314;--g:#f2f2f0;--t:#121314;--a:#1e4ed8;--at:#fff;--f:#e3e3df;--f2:#c9c9c4}
+#b h2 span.name{font:780 1em/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
+#c{--rahmen:#303237;--g:#17181a;--t:#f4f4f1;--a:#ff5a1f;--at:#121314;--f:#232528;--f2:#3b3e43}
+#c h2 span.name{font:800 1.05em/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+
+.gemeinsam .innen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.gemeinsam h2,.offen h2,.wahl h2{font:800 clamp(1.9rem,1.4rem + 1.8vw,2.9rem)/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+.gemeinsam .titel{grid-column:1 / -1}
+.gemeinsam h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+.schritte{padding-left:1.2em;display:grid;gap:6px}
+.schritte li::marker{font-weight:800}
+.wahl{background:var(--ink);color:var(--bg)}
+.wahl .innen{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.wahl p{font-size:1.15rem;line-height:1.5}
+.wahl p + p{margin-top:14px}
+.offen ul{margin-top:24px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.offen li{padding:16px 18px;border-radius:14px;background:var(--surface)}
+.offen li b{display:block}
+.fuss{padding-block:24px 40px;color:var(--soft);font-size:14px}
+.fuss p{max-width:70ch}
+
+@media (max-width:900px){
+  .kopf .innen,.entwurf .innen,.wahl .innen{grid-template-columns:minmax(0,1fr)}
+  .gemeinsam .innen{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .bilder{grid-template-columns:minmax(0,1fr)}
+  .bilder figure:first-child{grid-row:auto;width:72%}
+  .offen ul{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band kopf">
+  <div class="innen">
+    <div>
+    <p class="marke">Ortsbekannt</p>
+    <h1>Drei Entwürfe, eine Wahl</h1>
+    <p class="lead">Gleicher Text, gleiche Preise, drei verschiedene Gesichter. Öffnet jeden Entwurf einmal am Handy, scrollt bis unten und sagt mir dann den Buchstaben. Danach baue ich die ganze Website in dieser Richtung.</p>
+    <p class="stand">Arbeitsstand vom 18.12.2026. Fotos und Video sind Platzhalter von Wikimedia Commons, bis eure eigenen da sind. Ganz unten in jedem Entwurf geht es zurück hierher.</p>
+    <p class="sprung"><a href="#wahl">So entscheidet ihr</a></p>
+    </div>
+    <ul class="vorschau" aria-label="Die drei Entwürfe am Handy">
+      <li><a href="#a"><span class="geraet geraet--handy"><img src="bilder/a-handy.jpg" width="780" height="1688" alt=""></span><span class="name"><b>A</b> Nachtlicht</span></a></li>
+      <li><a href="#b"><span class="geraet geraet--handy"><img src="bilder/b-handy.jpg" width="780" height="1688" alt=""></span><span class="name"><b>B</b> Klartext</span></a></li>
+      <li><a href="#c"><span class="geraet geraet--handy"><img src="bilder/c-handy.jpg" width="780" height="1688" alt=""></span><span class="name"><b>C</b> Prüfstand</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="band entwurf" id="a" aria-labelledby="a-titel">
+  <div class="innen">
+    <div>
+      <h2 id="a-titel"><span class="buchstabe" aria-hidden="true">A</span><span class="name">Nachtlicht</span></h2>
+      <p class="idee">Dunkel und warm wie die Halle nach Feierabend. Oben ein Handy, das eine echte Suche vorspielt: Motorkontrolle leuchtet, der Fahrer sucht, findet die Werkstatt, ruft an.</p>
+      <dl class="urteil">
+        <div><dt>Stark</dt><dd>Wirkt am edelsten. Das Handy zeigt in drei Bildern, wofür wir bezahlt werden, ganz ohne Fachwörter.</dd></div>
+        <div><dt>Schwächer</dt><dd>Abends angenehm, in der Mittagssonne auf dem Hof schlechter lesbar. Die Serifenschrift sieht man gerade auf vielen neuen Seiten.</dd></div>
+      </dl>
+      <div class="knoepfe"><a class="knopf" href="a/index.html">Entwurf A öffnen</a><a class="knopf knopf--zweit" href="pc.html#a">Als PC-Ansicht</a></div>
+    </div>
+    <div class="bilder">
+      <figure><span class="geraet geraet--handy"><img src="bilder/a-handy.jpg" width="780" height="1688" alt="Entwurf A am Handy: dunkle Seite mit großer Serifenschrift und gelb-orangem Knopf"></span><figcaption>Handy, erster Bildschirm</figcaption></figure>
+      <figure><span class="geraet"><img src="bilder/a-pc.jpg" width="1440" height="900" alt="Entwurf A am PC: Überschrift links, rechts ein Handy mit einem vollständigen Google-Eintrag"></span><figcaption>PC, erster Bildschirm</figcaption></figure>
+      <figure><span class="geraet"><img src="bilder/a-szene.jpg" width="1440" height="900" alt="Entwurf A, Ablauf: Schritt Gefunden mit Karte und drei Werkstätten am Handy" loading="lazy"></span><figcaption>PC, Ablauf „Gefunden“</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band entwurf" id="b" aria-labelledby="b-titel">
+  <div class="innen">
+    <div>
+      <h2 id="b-titel"><span class="buchstabe" aria-hidden="true">B</span><span class="name">Klartext</span></h2>
+      <p class="idee">Hell, blau, riesige Schrift. Mitten im Satz läuft ein kleines Video: Hände setzen einen Ölfilter ein. Weiter unten zeigt ein Regler denselben Google-Eintrag vorher und nachher.</p>
+      <dl class="urteil">
+        <div><dt>Stark</dt><dd>Am schnellsten verstanden und überall gut lesbar. Der Vorher-nachher-Regler beweist am deutlichsten, was wir konkret ändern.</dd></div>
+        <div><dt>Schwächer</dt><dd>Eher sachlich als edel. Blau tragen viele Firmen, Google selbst auch. Die Schrift ist bei neuen Seiten gerade sehr verbreitet, für die echte Seite würde ich sie tauschen.</dd></div>
+      </dl>
+      <div class="knoepfe"><a class="knopf" href="b/index.html">Entwurf B öffnen</a><a class="knopf knopf--zweit" href="pc.html#b">Als PC-Ansicht</a></div>
+    </div>
+    <div class="bilder">
+      <figure><span class="geraet geraet--handy"><img src="bilder/b-handy.jpg" width="780" height="1688" alt="Entwurf B am Handy: helle Seite, große schwarze Schrift mit kleinem Video im Satz, blauer Knopf"></span><figcaption>Handy, erster Bildschirm</figcaption></figure>
+      <figure><span class="geraet"><img src="bilder/b-pc.jpg" width="1440" height="900" alt="Entwurf B am PC: zwei Zeilen riesige Schrift über die ganze Breite"></span><figcaption>PC, erster Bildschirm</figcaption></figure>
+      <figure><span class="geraet"><img src="bilder/b-szene.jpg" width="1440" height="900" alt="Entwurf B: Vorher-nachher-Regler über einem Google-Eintrag" loading="lazy"></span><figcaption>PC, Vorher-nachher-Regler</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band entwurf" id="c" aria-labelledby="c-titel">
+  <div class="innen">
+    <div>
+      <h2 id="c-titel"><span class="buchstabe" aria-hidden="true">C</span><span class="name">Prüfstand</span></h2>
+      <p class="idee">Wie ein Diagnosegerät in der Halle. Oben druckt sich ein Prüfprotokoll für den Google-Auftritt aus. Darunter Diagnose, Reparatur und Wartung, jedes Kapitel in eigener Farbe.</p>
+      <dl class="urteil">
+        <div><dt>Stark</dt><dd>Spricht die Sprache der Werkstatt: Fehlerspeicher und Prüfprotokoll kennt jeder Chef. Die Idee passt nur zu uns, kein anderer Anbieter kann sie einfach übernehmen.</dd></div>
+        <div><dt>Schwächer</dt><dd>Lauter und technischer als A. Das Orange muss sparsam bleiben, sonst wirkt es schnell billig.</dd></div>
+      </dl>
+      <div class="knoepfe"><a class="knopf" href="c/index.html">Entwurf C öffnen</a><a class="knopf knopf--zweit" href="pc.html#c">Als PC-Ansicht</a></div>
+    </div>
+    <div class="bilder">
+      <figure><span class="geraet geraet--handy"><img src="bilder/c-handy.jpg" width="780" height="1688" alt="Entwurf C am Handy: graphitgrau, große schmale Großbuchstaben, orangefarbener Knopf, darunter ein Prüfprotokoll"></span><figcaption>Handy, erster Bildschirm</figcaption></figure>
+      <figure><span class="geraet"><img src="bilder/c-pc.jpg" width="1440" height="900" alt="Entwurf C am PC: Überschrift über die ganze Breite, rechts ein Prüfprotokoll mit offenen Punkten"></span><figcaption>PC, erster Bildschirm</figcaption></figure>
+      <figure><span class="geraet"><img src="bilder/c-szene.jpg" width="1440" height="900" alt="Entwurf C: orangefarbenes Kapitel Wartung mit Beispiel-Monatsbericht" loading="lazy"></span><figcaption>PC, Kapitel „Wartung“</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band gemeinsam" aria-labelledby="gemeinsam-titel">
+  <div class="innen">
+    <h2 class="titel" id="gemeinsam-titel">Was alle drei gleich haben</h2>
+    <div>
+      <h3>Die Botschaft</h3>
+      <p>Entlastung statt „mehr Kunden“. Viele Werkstätten haben genug Aufträge. Was sie nicht wollen: Arbeit mit Google und verpasste Anrufe, während sie unterm Auto liegen.</p>
+    </div>
+    <div>
+      <h3>Die Reihenfolge</h3>
+      <ol class="schritte">
+        <li>Satz, Check-Knopf, Preis ab 299 €</li>
+        <li>Was sich für die Werkstatt ändert</li>
+        <li>Leistungen</li>
+        <li>Zwei Pakete mit festen Preisen</li>
+        <li>Ahmet und Partner, mit Antwort auf „Mich rufen ständig Google-Partner an“</li>
+        <li>Kostenloser Check</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Die Technik</h3>
+      <p>Jeder Text steht direkt im HTML, so lesen ihn auch KI-Suchmaschinen. Bewegung gibt es nur, wo sie etwas erklärt, und nichts wartet auf eine Animation. Knöpfe leuchten bei Maus und Finger.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band wahl" id="wahl" aria-labelledby="wahl-titel">
+  <div class="innen">
+    <h2 id="wahl-titel">So entscheidet ihr</h2>
+    <div>
+      <p>Nicht nach Geschmack, sondern mit zwei, drei Werkstattchefs. Zeigt beim nächsten Besuch die drei Handybilder von oben, jedes fünf Sekunden lang. Danach zwei Fragen: „Was bietet die Firma an?“ und „Was würden Sie als Nächstes tun?“</p>
+      <p>Gewonnen hat der Entwurf, bei dem die Antworten am häufigsten stimmen. Wird es knapp, nehmt C. Das Prüfprotokoll gibt es dann zweimal: auf der Website und als Ausdruck, den ihr nach dem Gespräch an der Theke liegen lasst. Am nächsten an euren Pinterest-Bildern ist A.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band fuss">
+  <div class="innen">
+    <p>Bilder in den Entwürfen: „Car repair in an auto shop …“ und „Car gear shift in an old vehicle interior …“ von Shixart1985, CC BY 2.0. Video: „Yokota Auto Hobby Shop“, U.S. Air Force, gemeinfrei. Alles über Wikimedia Commons. Schriften: Instrument, Bricolage Grotesque und Sofia Sans, SIL Open Font License.</p>
+  </div>
+</footer>
+
+<script>
+{
+  // Knöpfe leuchten auch beim Antippen kurz auf.
+  document.addEventListener('pointerdown', (e) => {
+    const k = e.target.closest('.knopf');
+    if (!k) return;
+    k.classList.add('glimmt');
+    setTimeout(() => k.classList.remove('glimmt'), 520);
+  });
+}
+</script>
+</body>
+</html>

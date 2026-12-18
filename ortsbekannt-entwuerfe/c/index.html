@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf C: Prüfstand · Ortsbekannt</title>
+<meta name="description" content="Entwurf C für die Website von Ortsbekannt: technisch, in Farbkapiteln, mit einem Diagnose-Ausdruck als Hauptbild.">
+<link rel="preload" href="../assets/fonts/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/sofia-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Sofia Sans Condensed";src:url(../assets/fonts/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2-variations");font-weight:1 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(../assets/fonts/sofia-sans-latin-wght-normal.woff2) format("woff2-variations");font-weight:1 1000;font-style:normal;font-display:swap}
+:root{
+  --graphit:#17181a; --graphit-2:#222427; --papier:#f4f4f1; --papier-2:#e8e8e3;
+  --tinte:#121314; --hell:#f4f4f1; --leise-dunkel:#a9adb3; --leise-hell:#55595e;
+  --orange:#ff5a1f; --orange-2:#ff7a45; --orange-tief:#e24a12;
+  --rand:clamp(20px,3vw,48px);
+  --eng:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --text:"Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --s-klein:clamp(0.875rem,0.85rem + 0.1vw,0.9375rem);
+  --s-text:clamp(1.0625rem,1rem + 0.25vw,1.1875rem);
+  --s-lead:clamp(1.25rem,1.1rem + 0.6vw,1.625rem);
+  --s-kopf:clamp(2.75rem,1.6rem + 4.2vw,6rem);
+  --s-riesig:clamp(3.4rem,1rem + 8.4vw,9.5rem);
+  --weich:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--graphit);color:var(--hell);font:400 var(--s-text)/1.55 var(--text);-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+img,video{height:auto}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+::selection{background:var(--orange);color:var(--tinte)}
+.nur-leser{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gross{font-family:var(--eng);font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.88}
+
+/* Knöpfe: rund, Signalorange, glühen beim Berühren */
+.knopf{display:inline-flex;align-items:center;gap:.6em;min-height:54px;padding:0 1.6em;border-radius:999px;background:var(--orange);color:var(--tinte);font:700 var(--s-text)/1 var(--text);text-decoration:none;border:0;cursor:pointer;transition:background-color .2s,box-shadow .35s var(--weich),transform .2s var(--weich)}
+.knopf:hover,.knopf:focus-visible,.knopf.glimmt{background:var(--orange-2);box-shadow:0 0 0 6px rgba(255,90,31,.2),0 0 38px 6px rgba(255,90,31,.5)} /* taste-skill-ignore: Leuchten der Knöpfe ist Kundenwunsch */
+.knopf:active{transform:scale(.97)}
+.knopf--dunkel{background:var(--tinte);color:var(--hell)}
+.knopf--dunkel:hover,.knopf--dunkel:focus-visible,.knopf--dunkel.glimmt{background:#2a2c30;box-shadow:0 0 0 6px rgba(18,19,20,.18),0 0 34px 4px rgba(18,19,20,.45)} /* taste-skill-ignore: Leuchten der Knöpfe ist Kundenwunsch */
+.knopf svg{width:18px;height:18px;transition:transform .3s var(--weich)}
+.knopf:hover svg{transform:translateX(4px)}
+
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--rand)}
+.marke{font:800 28px/1 var(--eng);text-transform:uppercase;letter-spacing:.01em;text-decoration:none}
+.kopf nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);font-size:var(--s-klein);font-weight:600}
+.kopf nav a:not(.knopf){text-decoration:none;color:var(--leise-dunkel);transition:color .2s}
+.kopf nav a:not(.knopf):hover{color:var(--hell)}
+.kopf .knopf{min-height:44px;font-size:var(--s-klein);padding:0 1.25em}
+
+/* Erster Bildschirm: Graphit, rechts kommt der Ausdruck aus dem Prüfgerät */
+.start{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start;padding:clamp(24px,4vh,48px) var(--rand) clamp(72px,9vw,128px);container-type:inline-size}
+.start h1{grid-column:1 / -1;font-size:var(--s-riesig);font-size:min(10rem,calc(100cqw / 8.45))}
+.start__text{grid-column:1 / span 6;margin-top:clamp(28px,3.4vw,52px)}
+.start h1 span{display:block}
+.start .lead{margin-top:0;font-size:var(--s-lead);line-height:1.4;max-width:32ch}
+.handlung{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:34px}
+.handlung .preis{font-size:var(--s-klein);color:var(--leise-dunkel)}
+.start__geraet{grid-column:8 / span 5;justify-self:end;width:min(100%,400px);margin-top:clamp(28px,3.4vw,52px)}
+
+.geraet{position:relative;padding-top:34px}
+.geraet__schlitz{position:absolute;top:0;left:-14px;right:-14px;height:46px;border-radius:14px;background:#2c2e32;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:700 13px/1 var(--text);color:#9ea3a9}
+.geraet__schlitz i{width:10px;height:10px;border-radius:50%;background:var(--orange);animation:puls 1.6s ease-in-out infinite}
+@keyframes puls{50%{opacity:.35}}
+.ausdruck{position:relative;background:#fafafa;color:var(--tinte);padding:30px 26px 36px;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;transform:rotate(-1.2deg);transform-origin:top center;}
+.ausdruck::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 0h16L8 10z' fill='%23fafafa'/%3E%3C/svg%3E") 0 0/16px 10px repeat-x}
+.ausdruck__kopf{font:800 20px/1 var(--eng);text-transform:uppercase;letter-spacing:.02em}
+.ausdruck__wer{margin-top:6px;color:var(--leise-hell)}
+.ausdruck h3{margin:20px 0 6px;font:700 15px/1.3 var(--text);background:var(--papier-2);padding:6px 10px;margin-left:-10px;margin-right:-10px}
+.ausdruck .z{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0}
+.status{flex:none;padding:2px 8px;border-radius:999px;font:700 13px/1.4 var(--text)}
+.status--fehlt{background:var(--orange);color:var(--tinte)}
+.status--warn{background:#ffd9c7;color:#7a2a08}
+.status--ok{background:#dfe8df;color:#1f5a32}
+.ausdruck__ende{margin:18px -10px 0;padding:10px;background:var(--tinte);color:#fff;font:800 18px/1 var(--eng);text-transform:uppercase;letter-spacing:.02em}
+.beispiel{position:absolute;top:30px;right:22px;padding:3px 9px;border-radius:999px;background:var(--tinte);color:#fff;font:700 13px/1.4 var(--text)}
+.js .ausdruck .druck{opacity:0;transform:translateY(-6px)}
+.js .ausdruck.druckt .druck{animation:drucken .45s var(--weich) both;animation-delay:calc(var(--n,0) * 140ms + 300ms)}
+@keyframes drucken{to{opacity:1;transform:none}}
+.js .ausdruck.druckt{animation:vorschub 2.4s steps(12,end) both}
+@keyframes vorschub{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -14px 0)}}
+
+/* Kapitel */
+.kapitel{padding:clamp(72px,8.5vw,128px) var(--rand)}
+.kapitel--papier{background:var(--papier);color:var(--tinte)}
+.kapitel--graphit{background:var(--graphit-2);color:var(--hell)}
+.kapitel--orange{background:var(--orange);color:var(--tinte)}
+.kapitel__kopf{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end;row-gap:24px}
+.kapitel__kopf h2{grid-column:1 / span 7;font-size:var(--s-kopf)}
+.kapitel__kopf p{grid-column:9 / span 4;font-size:var(--s-lead);line-height:1.4}
+.schritt{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:40px;align-items:center}
+.schritt__wort{font-size:clamp(4rem,1rem + 10vw,11rem);line-height:.82}
+.schritt__text{grid-column:1 / span 5}
+.schritt__text p{margin-top:24px;font-size:var(--s-lead);line-height:1.4;max-width:34ch}
+.schritt__text ul{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.schritt__text li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.schritt__text li::before{content:"";width:10px;height:10px;margin-top:.55em;border-radius:50%;background:currentColor}
+.schritt__bild{grid-column:7 / span 6}
+.schritt__bild figure{margin:0}
+.schritt__bild figcaption{margin-top:12px;font-size:var(--s-klein);opacity:.8}
+.schritt__bild video{width:100%;aspect-ratio:2.4/1;object-fit:cover}
+
+.pruefgeraet{background:var(--graphit);color:var(--hell);padding:28px;display:grid;gap:14px}
+.pruefgeraet .zeile{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 16px;background:var(--graphit-2)}
+.pruefgeraet .zeile b{font-weight:600}
+.pruefgeraet .kopfzeile{display:flex;justify-content:space-between;font:800 18px/1 var(--eng);text-transform:uppercase;letter-spacing:.02em;color:var(--orange)}
+
+.bericht{background:var(--papier);color:var(--tinte);padding:clamp(24px,3vw,40px);position:relative}
+.bericht h3{font:800 clamp(1.6rem,1.2rem + 1vw,2.2rem)/1 var(--eng);text-transform:uppercase;padding-right:6.5rem}
+.bericht .wer{margin-top:6px;color:var(--leise-hell)}
+.bericht dl{display:grid;grid-template-columns:1fr auto;gap:0;margin:24px 0 0}
+.bericht dt,.bericht dd{padding:14px 0;margin:0}
+.bericht dt + dd{text-align:right;font:800 clamp(1.6rem,1.2rem + 1.2vw,2.4rem)/1 var(--eng);font-variant-numeric:tabular-nums}
+.bericht dt small{display:block;margin-top:2px;font:600 13px/1.3 var(--text);color:var(--leise-hell)}
+.bericht .beispiel{top:clamp(24px,3vw,40px);right:clamp(24px,3vw,40px)}
+
+/* Fotoband */
+.band{margin:0;background:var(--graphit)}
+.band img{width:100%;height:clamp(300px,52vw,780px);object-fit:cover;object-position:56% 62%;filter:saturate(.72) contrast(1.04)}
+
+/* Preise */
+.pakete{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:clamp(48px,6vw,80px)}
+.paket{background:#fff;color:var(--tinte);padding:clamp(28px,3vw,44px)}
+.paket h3{font:800 clamp(2rem,1.4rem + 1.6vw,3rem)/.95 var(--eng);text-transform:uppercase}
+.paket .fuer{margin-top:12px;color:var(--leise-hell);max-width:34ch}
+.betrag{display:grid;gap:10px;justify-items:start;margin-top:28px}
+.betrag b{font:800 clamp(4rem,2.6rem + 4.6vw,7.5rem)/.85 var(--eng);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.betrag span{font-weight:600}
+.paket dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:26px 0 0}
+.paket dt{color:var(--leise-hell)}
+.paket dd{margin:0;font-weight:700}
+.paket ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.paket li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.paket li::before{content:"";width:10px;height:10px;margin-top:.55em;border-radius:50%;background:var(--orange)}
+.preise__fuss{margin-top:28px;max-width:72ch;font-size:var(--s-klein);color:var(--leise-hell)}
+
+/* Über uns */
+.wir{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:40px;align-items:center}
+.portrait{grid-column:1 / span 5;aspect-ratio:4/5;background:#2c2e32;display:grid;place-items:center;text-align:center;padding:24px;color:var(--leise-dunkel)}
+.portrait b{display:block;font:800 2rem/1 var(--eng);text-transform:uppercase;color:var(--hell)}
+.wir__text{grid-column:7 / span 6;align-self:stretch;display:flex;flex-direction:column}
+.wir__text .einwand{margin-top:auto}
+.wir h2{font-size:var(--s-kopf)}
+.wir h2 span{display:block}
+.wir__text > p{margin-top:24px;font-size:var(--s-lead);line-height:1.4;max-width:34ch}
+.einwand{margin-top:36px;padding:24px 26px;background:var(--graphit)}
+.einwand p + p{margin-top:10px;font-weight:700}
+
+/* Prüfen */
+.pruefen{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:48px;align-items:center}
+.pruefen__text{grid-column:1 / span 7}
+.pruefen__bild{grid-column:9 / span 4;margin:0}
+.pruefen__bild img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 50%}
+.pruefen h2{font-size:var(--s-kopf);max-width:14ch}
+.pruefen__text > p{margin-top:20px;font-size:var(--s-lead);max-width:40ch}
+.formular{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;max-width:820px}
+.formular label{flex:1 1 320px}
+.formular input{width:100%;min-height:60px;padding:0 24px;border-radius:999px;border:0;background:#fff;color:var(--tinte);font:600 var(--s-text)/1 var(--text)}
+.formular .knopf{min-height:60px}
+.pruefen small{display:block;margin-top:14px;font-size:var(--s-klein);color:var(--leise-hell)}
+
+.fuss{padding:clamp(60px,8vw,110px) var(--rand) 28px;background:var(--graphit);container-type:inline-size}
+.fuss__name{font-size:calc(100cqw / 5.45);color:var(--orange)}
+.fuss__zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;margin-top:32px;font-size:var(--s-klein);color:var(--leise-dunkel)}
+.fuss nav{display:flex;flex-wrap:wrap;gap:12px 24px}
+.fuss nav a{text-decoration:none;color:var(--hell)}
+.fuss nav a:hover{color:var(--orange)}
+.nachweis{margin-top:24px;font-size:13px;color:#8a8f95;max-width:75ch}
+
+/* Bewegung */
+.js .start > h1,.js .start__text > *{animation:hoch .9s var(--weich) both;animation-delay:calc(var(--i,0) * 90ms + 80ms)}
+@keyframes hoch{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.js [data-auftritt] > *{opacity:0;transform:translateY(26px);transition:opacity .75s var(--weich),transform .75s var(--weich);transition-delay:calc(var(--i,0) * 75ms)}
+.js [data-auftritt].da > *{opacity:1;transform:none}
+.schritt__wort{transform:translateX(calc((var(--p,.5) - .5) * -6%))}
+
+@media (max-width:1020px){
+  .start__text{grid-column:1 / -1}
+  .start__geraet{grid-column:1 / -1;margin-top:56px;justify-self:center}
+  .kapitel__kopf h2,.kapitel__kopf p{grid-column:1 / -1}
+  .schritt__text,.schritt__bild{grid-column:1 / -1}
+  .pakete{grid-template-columns:1fr}
+  .pruefen__text{grid-column:1 / -1}
+  .pruefen__bild{grid-column:1 / span 7}
+  .portrait{grid-column:1 / span 6}
+  .wir__text{grid-column:7 / span 6}
+}
+@media (max-width:760px){
+  .kopf nav a:not(.knopf){display:none}
+  .marke{font-size:24px}
+  .start{min-height:auto;padding-top:28px}
+  .geraet__schlitz{left:-8px;right:-8px}
+  .ausdruck{padding:28px 18px 34px;font-size:14px}
+  .beispiel{right:14px}
+  .portrait,.wir__text{grid-column:1 / -1}
+  .wir__text .einwand{margin-top:36px}
+  .pruefen__bild{grid-column:1 / -1}
+  .formular .knopf{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .js [data-auftritt] > *,.js .ausdruck .druck{opacity:1;transform:none}
+  .js .ausdruck.druckt{clip-path:none}
+  .schritt__wort{transform:none}
+}
+.check-hinweis{margin-top:14px;font-weight:600}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <a class="marke" href="#">Ortsbekannt</a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#ablauf">So arbeiten wir</a>
+    <a href="#preise">Preise</a>
+    <a href="#wir">Über uns</a>
+    <a class="knopf" href="#pruefen">Kostenlos prüfen</a>
+  </nav>
+</header>
+
+<main>
+<section class="start" aria-labelledby="titel">
+  <h1 id="titel" class="gross"><span>Sie schrauben.</span><span>Google machen wir.</span></h1>
+  <div class="start__text">
+    <p class="lead">Wir richten Ihren Google-Eintrag ein, beantworten jede Bewertung und halten alles aktuell. Für freie Werkstätten im Kreis Groß-Gerau und drumherum.</p>
+    <div class="handlung">
+      <a class="knopf" href="#pruefen">Kostenlos prüfen <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="preis">Ab 299&nbsp;€ im Monat, netto.<br>Ahmet und Partner, Mörfelden-Walldorf.</p>
+    </div>
+  </div>
+  <div class="start__geraet">
+    <div class="geraet" data-ui>
+      <div class="geraet__schlitz" aria-hidden="true"><span>Sichtbarkeits-Check</span><i></i></div>
+      <div class="ausdruck" data-ausdruck role="img" aria-label="Beispiel einer Auswertung: Bei einer Musterwerkstatt in Raunheim fehlen Feiertags-Öffnungszeiten und Leistungen, vier Bewertungen sind unbeantwortet, die Telefonnummer ist nicht überall gleich.">
+        <div aria-hidden="true">
+          <p class="ausdruck__kopf druck" style="--n:0">Diagnose</p>
+          <p class="ausdruck__wer druck" style="--n:1">Kfz-Meisterbetrieb Muster, Raunheim<br>18.12.2026, 7:42 Uhr</p>
+          <h3 class="druck" style="--n:2">Google-Eintrag</h3>
+          <p class="z druck" style="--n:3"><span>Öffnungszeiten an Feiertagen</span><span class="status status--fehlt">fehlt</span></p>
+          <p class="z druck" style="--n:4"><span>Leistungen hinterlegt</span><span class="status status--fehlt">fehlt</span></p>
+          <p class="z druck" style="--n:5"><span>Fotos</span><span class="status status--warn">nur 3</span></p>
+          <h3 class="druck" style="--n:6">Bewertungen</h3>
+          <p class="z druck" style="--n:7"><span>Durchschnitt 4,6 aus 38</span><span class="status status--ok">gut</span></p>
+          <p class="z druck" style="--n:8"><span>Ohne Antwort</span><span class="status status--warn">4</span></p>
+          <h3 class="druck" style="--n:9">Einträge und KI</h3>
+          <p class="z druck" style="--n:10"><span>Telefonnummer überall gleich</span><span class="status status--fehlt">nein</span></p>
+          <p class="z druck" style="--n:11"><span>KI nennt richtige Adresse</span><span class="status status--warn">1 von 3</span></p>
+          <p class="ausdruck__ende druck" style="--n:12">5 offene Punkte</p>
+        </div>
+        <span class="beispiel">Beispiel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kapitel kapitel--papier" id="ablauf" aria-labelledby="ablauf-titel">
+  <div class="kapitel__kopf" data-auftritt>
+    <h2 id="ablauf-titel" class="gross">Wie bei Ihnen in der Halle</h2>
+    <p>Erst Diagnose, dann Reparatur, dann regelmäßige Wartung. Nur eben für Ihren Auftritt im Netz.</p>
+  </div>
+  <div class="schritt" style="margin-top:clamp(64px,8vw,120px)" data-szene>
+    <div class="schritt__text" data-auftritt>
+      <h3 class="schritt__wort gross">Diagnose</h3>
+      <p>Der kostenlose Check liest aus, was bei Google, in Verzeichnissen und bei KI-Assistenten über Ihre Werkstatt steht. Nach etwa zwei Minuten sehen Sie das Ergebnis.</p>
+    </div>
+    <div class="schritt__bild" data-auftritt>
+      <div class="pruefgeraet" data-ui aria-label="Beispiel: drei Bereiche, die der Check prüft" role="img">
+        <p class="kopfzeile" aria-hidden="true"><span>Check läuft</span><span>Beispiel</span></p>
+        <p class="zeile" aria-hidden="true"><b>Google-Eintrag</b><span class="status status--fehlt">2 fehlen</span></p>
+        <p class="zeile" aria-hidden="true"><b>Bewertungen</b><span class="status status--warn">4 offen</span></p>
+        <p class="zeile" aria-hidden="true"><b>Verzeichnisse</b><span class="status status--fehlt">Nummer falsch</span></p>
+        <p class="zeile" aria-hidden="true"><b>KI-Assistenten</b><span class="status status--warn">1 von 3</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kapitel kapitel--graphit" aria-labelledby="reparatur-titel">
+  <div class="schritt" data-szene>
+    <div class="schritt__text" data-auftritt>
+      <h2 id="reparatur-titel" class="schritt__wort gross">Reparatur</h2>
+      <p>In zwei Wochen beheben wir, was fehlt. Beim Besuch laden Sie uns in drei Minuten am Handy zu Ihrem Google-Eintrag ein, den Rest machen wir.</p>
+      <ul>
+        <li>Google-Eintrag vollständig: Fotos, Leistungen, Öffnungszeiten, Feiertage</li>
+        <li>Name, Adresse und Telefon in 10 bis 15 Verzeichnissen gleich</li>
+        <li>Aufsteller mit QR-Code für Bewertungen auf Ihrer Theke</li>
+        <li>Angaben so, dass auch KI-Assistenten Sie richtig nennen</li>
+      </ul>
+    </div>
+    <div class="schritt__bild" data-auftritt>
+      <figure>
+        <video data-schleife muted loop playsinline preload="metadata" poster="../assets/medien/haende-filter.jpg" width="576" height="240" aria-label="Hände setzen einen Ölfilter ein"><source src="../assets/medien/haende-filter.mp4" type="video/mp4"></video>
+        <figcaption>Sie reparieren Autos. Wir reparieren den Eintrag.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="kapitel kapitel--orange" aria-labelledby="wartung-titel">
+  <div class="schritt" data-szene>
+    <div class="schritt__text" data-auftritt>
+      <h2 id="wartung-titel" class="schritt__wort gross">Wartung</h2>
+      <p>Danach jeden Monat. Damit alles so bleibt, wie es nach der Reparatur war.</p>
+      <ul>
+        <li>Jede Bewertung binnen zwei Werktagen beantwortet</li>
+        <li>Vor einer Antwort auf eine schlechte Bewertung rufen wir Sie an</li>
+        <li>Fremde Änderungen an Ihrem Eintrag fangen wir ab</li>
+        <li>Monatsbericht auf einer Seite, in normalen Worten</li>
+      </ul>
+    </div>
+    <div class="schritt__bild" data-auftritt>
+      <div class="bericht" data-ui role="img" aria-label="Beispiel eines Monatsberichts mit Anrufen, Routenanfragen, neuen Bewertungen und KI-Nennungen">
+        <div aria-hidden="true">
+          <h3>Monatsbericht November</h3>
+          <p class="wer">Kfz-Meisterbetrieb Muster</p>
+          <dl>
+            <dt>Anrufe über Google</dt><dd>41</dd>
+            <dt>Routenanfragen</dt><dd>63</dd>
+            <dt>Neue Bewertungen<small>alle beantwortet</small></dt><dd>5</dd>
+            <dt>KI nennt Sie richtig</dt><dd>2 von 3</dd>
+          </dl>
+        </div>
+        <span class="beispiel">Beispiel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<figure class="band"><img src="../assets/medien/werkstatt-buehne.jpg" width="1920" height="1280" loading="lazy" alt="Auto auf der Hebebühne in einer Werkstatt, Werkzeug auf dem Boden"></figure>
+
+<section class="kapitel kapitel--papier" id="preise" aria-labelledby="preise-titel">
+  <div class="kapitel__kopf" data-auftritt>
+    <h2 id="preise-titel" class="gross">Preise</h2>
+    <p>Einmal einrichten, dann jeden Monat warten. Jeder Betrieb zahlt dasselbe.</p>
+  </div>
+  <div class="pakete" data-auftritt>
+    <article class="paket">
+      <h3>Werkstatt Sichtbar</h3>
+      <p class="fuer">Für Werkstätten, die bei Google vollständig und richtig dastehen wollen.</p>
+      <p class="betrag"><b>299&nbsp;€</b><span>im Monat</span></p>
+      <dl><dt>Einrichtung</dt><dd>890&nbsp;€ einmalig</dd><dt>Mindestlaufzeit</dt><dd>3 Monate</dd><dt>Fertig</dt><dd>nach 2 Wochen</dd></dl>
+      <ul><li>Google-Eintrag</li><li>Bewertungs-System mit QR-Aufsteller</li><li>Einheitliche Einträge</li><li>KI-Sichtbarkeit</li><li>Monatsbericht</li></ul>
+    </article>
+    <article class="paket">
+      <h3>Werkstatt Komplett</h3>
+      <p class="fuer">Für Werkstätten, bei denen kein Anruf mehr verloren gehen soll.</p>
+      <p class="betrag"><b>499&nbsp;€</b><span>im Monat</span></p>
+      <dl><dt>Einrichtung</dt><dd>1.490&nbsp;€ einmalig</dd><dt>Mindestlaufzeit</dt><dd>6 Monate</dd><dt>Fertig</dt><dd>nach 4 Wochen, Telefon nach 2</dd></dl>
+      <ul><li>Alles aus Werkstatt Sichtbar</li><li>Website mit Terminanfrage</li><li>20 Fotos vor Ort</li><li>Telefonassistent (KI) mit 1.000 Minuten, ab Januar 2027</li></ul>
+    </article>
+  </div>
+  <p class="preise__fuss">Alle Preise netto, dazu 19&nbsp;% Umsatzsteuer. Rabatte gibt es nicht. Google-Eintrag, Einträge, Texte und Fotos gehören Ihnen, auch wenn Sie kündigen.</p>
+</section>
+
+<section class="kapitel kapitel--graphit" id="wir" aria-labelledby="wir-titel">
+  <div class="wir">
+    <div class="portrait" role="img" aria-label="Platz für ein Foto von Ahmet"><p><b>Foto von Ahmet</b>folgt, nach der Fotoliste</p></div>
+    <div class="wir__text" data-auftritt>
+      <h2 id="wir-titel" class="gross">Ahmet und Partner.</h2>
+      <p>Wir sind zu zweit, sitzen in Mörfelden-Walldorf und kommen selbst vorbei. An Ihrer Theke zeigen wir Ihnen, wie Ihre Werkstatt im Netz dasteht. Einträge, Website und Technik macht Ahmet.</p>
+      <div class="einwand"><p>„Mich rufen ständig Google-Partner an.“</p><p>Glauben wir sofort. Bei uns steht jemand persönlich vor Ihnen, und die Auswertung behalten Sie so oder so.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="kapitel kapitel--papier pruefen" id="pruefen" aria-labelledby="pruefen-titel">
+  <div class="pruefen__text">
+  <h2 id="pruefen-titel" class="gross">Wie steht Ihre Werkstatt da?</h2>
+  <p>Geben Sie Namen und Ort ein. Nach etwa zwei Minuten sehen Sie, was bei Google fehlt und was schon stimmt.</p>
+  <form class="formular" data-check>
+    <label><span class="nur-leser">Name und Ort Ihrer Werkstatt</span><input name="q" type="text" autocomplete="organization" placeholder="z. B. Autoservice Muster, Raunheim"></label>
+    <button class="knopf" type="submit">Diagnose starten</button>
+  </form>
+  <small>Kostenlos und ohne Anmeldung.</small>
+  <p class="check-hinweis" data-check-hinweis hidden>Im Entwurf noch ohne Funktion. Auf der fertigen Website startet hier die echte Prüfung.</p>
+  </div>
+  <figure class="pruefen__bild"><img src="../assets/medien/schaltknauf.jpg" width="1920" height="1280" loading="lazy" alt="Abgegriffener Schaltknauf in einem älteren Auto"></figure>
+</section>
+</main>
+
+<footer class="fuss">
+  <p class="fuss__name gross" aria-hidden="true">Ortsbekannt</p>
+  <div class="fuss__zeile">
+    <p>Ortsbekannt, Mörfelden-Walldorf · 2026</p>
+    <nav aria-label="Fußnavigation"><a href="#ablauf">So arbeiten wir</a><a href="#preise">Preise</a><a href="#wir">Über uns</a><a href="#">Blog</a><a href="#">Impressum</a><a href="#">Datenschutz</a></nav>
+  </div>
+  <p class="nachweis">Bilder: „Car repair in an auto shop …“ und „Car gear shift in an old vehicle interior …“ von Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; Video: „Yokota Auto Hobby Shop“, U.S. Air Force, gemeinfrei; alle über Wikimedia Commons. Platzhalter, bis eigene Fotos da sind. <a href="../index.html">Zurück zur Übersicht</a></p>
+</footer>
+<script src="../assets/entwurf.js" defer></script>
+</body>
+</html>
