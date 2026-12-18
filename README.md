@@ -12,9 +12,11 @@ Demo-Website einer erfundenen Kfz-Meisterwerkstatt in Rüsselsheim.
 
 ## Ortsbekannt: Entwürfe
 
-Drei Richtungen für den Neustart der Agentur-Website: <https://oezcelik42.github.io/Werkstatt-Demo-/ortsbekannt-entwuerfe/>
+Entwürfe für die Agentur-Website, Übersicht: <https://oezcelik42.github.io/Werkstatt-Demo-/ortsbekannt-entwuerfe/>
 
-- A Nachtlicht, B Klartext und C Prüfstand haben denselben Text und dieselben Preise, nur die Gestaltung unterscheidet sich.
+- Gewählt ist A Nachtlicht. A spricht jetzt alle Branchen an: Kfz-Betriebe, Handwerk, Café und Restaurant, Friseur und Kosmetik, andere Läden. Wer oben seine Branche wählt, sieht passende Beispiele und die Preistafel seiner Branche.
+- Die Wahl steckt im Link, etwa `ortsbekannt-entwuerfe/a/?branche=gastro` (auch `kfz`, `handwerk`, `salon`, `andere`). Der Code dafür liegt in `ortsbekannt-entwuerfe/a/branche.js`; ohne JavaScript stehen alle fünf Preistafeln untereinander.
+- B Klartext und C Prüfstand bleiben zum Vergleich und zeigen noch den älteren Stand nur für Werkstätten.
 - `ortsbekannt-entwuerfe/pc.html` zeigt jeden Entwurf in 1440 px Breite, verkleinert zum Anschauen am Handy.
-- Jede Seite trägt `noindex`. Das Prüf-Formular hat im Entwurf noch keine Funktion.
-- Fotos und Video sind Platzhalter von Wikimedia Commons (CC BY 2.0 und gemeinfrei), die Nachweise stehen auf den Seiten. Schriften unter der SIL Open Font License, siehe `ortsbekannt-entwuerfe/assets/fonts/`.
+- Jede Seite trägt `noindex`. Das Prüf-Formular hat im Entwurf noch keine Funktion. Alle Preise sind Vorschläge.
+- Fotos und Video sind Platzhalter von Wikimedia Commons und rawpixel (CC BY, CC BY-SA, CC0 und gemeinfrei). Für A stehen Urheber und Lizenzen auf `ortsbekannt-entwuerfe/a/bildnachweis.html`, für B und C am Fuß der Seite. Zugeschnittene Fassungen von CC-BY-SA-Fotos stehen unter derselben Lizenz. Schriften unter der SIL Open Font License, siehe `ortsbekannt-entwuerfe/assets/fonts/`.

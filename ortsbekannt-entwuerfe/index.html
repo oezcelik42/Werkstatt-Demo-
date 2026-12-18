@@ -18,6 +18,7 @@ html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Sofia Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,dl,dd,figure,ol,ul{margin:0}
 img{display:block;width:100%;height:auto}
+p a{color:inherit;text-underline-offset:.18em}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .innen{max-width:1240px;margin:0 auto}
 .kopf{padding-top:clamp(28px,4vw,56px)}
@@ -95,20 +96,22 @@ img{display:block;width:100%;height:auto}
   .bilder figure:first-child{grid-row:auto;width:72%}
   .offen ul{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.js [data-auftritt]>*{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 80ms),transform .8s cubic-bezier(.2,.7,.2,1) calc(var(--i,0) * 80ms)}
+.js [data-auftritt].da>*{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.js [data-auftritt]>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header class="band kopf">
   <div class="innen">
-    <div>
+    <div data-auftritt>
     <p class="marke">Ortsbekannt</p>
-    <h1>Drei Entwürfe, eine Wahl</h1>
-    <p class="lead">Gleicher Text, gleiche Preise, drei verschiedene Gesichter. Öffnet jeden Entwurf einmal am Handy, scrollt bis unten und sagt mir dann den Buchstaben. Danach baue ich die ganze Website in dieser Richtung.</p>
-    <p class="stand">Arbeitsstand vom 18.12.2026. Fotos und Video sind Platzhalter von Wikimedia Commons, bis eure eigenen da sind. Ganz unten in jedem Entwurf geht es zurück hierher.</p>
-    <p class="sprung"><a href="#wahl">So entscheidet ihr</a></p>
+    <h1>Entwurf A für alle Branchen</h1>
+    <p class="lead">Ihr habt A gewählt. Jetzt passt die Seite auch zu Handwerkern, Cafés, Salons und Läden: Wer oben seine Branche antippt, sieht passende Beispiele und Preise. B und C bleiben zum Vergleich hier, zeigen aber noch den alten Werkstatt-Stand.</p>
+    <p class="stand">Arbeitsstand vom 18.12.2026. Alle Fotos sind Platzhalter, bis eure eigenen da sind. Ganz unten in jedem Entwurf geht es zurück hierher.</p>
+    <p class="sprung"><a href="#wahl">Was noch offen ist</a></p>
     </div>
-    <ul class="vorschau" aria-label="Die drei Entwürfe am Handy">
+    <ul class="vorschau" aria-label="Die drei Entwürfe am Handy" data-auftritt>
       <li><a href="#a"><span class="geraet geraet--handy"><img src="bilder/a-handy.jpg" width="780" height="1688" alt=""></span><span class="name"><b>A</b> Nachtlicht</span></a></li>
       <li><a href="#b"><span class="geraet geraet--handy"><img src="bilder/b-handy.jpg" width="780" height="1688" alt=""></span><span class="name"><b>B</b> Klartext</span></a></li>
       <li><a href="#c"><span class="geraet geraet--handy"><img src="bilder/c-handy.jpg" width="780" height="1688" alt=""></span><span class="name"><b>C</b> Prüfstand</span></a></li>
@@ -119,26 +122,26 @@ img{display:block;width:100%;height:auto}
 <main>
 <section class="band entwurf" id="a" aria-labelledby="a-titel">
   <div class="innen">
-    <div>
+    <div data-auftritt>
       <h2 id="a-titel"><span class="buchstabe" aria-hidden="true">A</span><span class="name">Nachtlicht</span></h2>
-      <p class="idee">Dunkel und warm wie die Halle nach Feierabend. Oben ein Handy, das eine echte Suche vorspielt: Motorkontrolle leuchtet, der Fahrer sucht, findet die Werkstatt, ruft an.</p>
+      <p class="idee">Gewählt. Oben tippt der Besucher seine Branche an, und die Seite stellt sich um: Überschrift, Handy-Beispiel, Instagram-Beitrag und Preistafel. Ohne Auswahl läuft die Überschrift einmal durch alle Branchen: „Sie schrauben.“, „Sie kochen.“ …</p>
       <dl class="urteil">
-        <div><dt>Stark</dt><dd>Wirkt am edelsten. Das Handy zeigt in drei Bildern, wofür wir bezahlt werden, ganz ohne Fachwörter.</dd></div>
-        <div><dt>Schwächer</dt><dd>Abends angenehm, in der Mittagssonne auf dem Hof schlechter lesbar. Die Serifenschrift sieht man gerade auf vielen neuen Seiten.</dd></div>
+        <div><dt>Stark</dt><dd>Jeder sieht seinen eigenen Betrieb: der Elektriker einen Elektriker, das Café ein Café. Rund ein Viertel weniger Text als vorher, obwohl mehr draufsteht.</dd></div>
+        <div><dt>Schwächer</dt><dd>In der Mittagssonne schlechter lesbar als ein heller Entwurf. Mit Platzhalter-Fotos wirkt es noch fremd, eure eigenen Bilder machen den Unterschied.</dd></div>
       </dl>
       <div class="knoepfe"><a class="knopf" href="a/index.html">Entwurf A öffnen</a><a class="knopf knopf--zweit" href="pc.html#a">Als PC-Ansicht</a></div>
     </div>
-    <div class="bilder">
-      <figure><span class="geraet geraet--handy"><img src="bilder/a-handy.jpg" width="780" height="1688" alt="Entwurf A am Handy: dunkle Seite mit großer Serifenschrift und gelb-orangem Knopf"></span><figcaption>Handy, erster Bildschirm</figcaption></figure>
-      <figure><span class="geraet"><img src="bilder/a-pc.jpg" width="1440" height="900" alt="Entwurf A am PC: Überschrift links, rechts ein Handy mit einem vollständigen Google-Eintrag"></span><figcaption>PC, erster Bildschirm</figcaption></figure>
-      <figure><span class="geraet"><img src="bilder/a-szene.jpg" width="1440" height="900" alt="Entwurf A, Ablauf: Schritt Gefunden mit Karte und drei Werkstätten am Handy" loading="lazy"></span><figcaption>PC, Ablauf „Gefunden“</figcaption></figure>
+    <div class="bilder" data-auftritt>
+      <figure><span class="geraet geraet--handy"><img src="bilder/a-handy.jpg" width="780" height="1688" alt="Entwurf A am Handy: Überschrift „Sie kochen. Google machen wir.“, darunter die Branchenwahl mit Café &amp; Restaurant ausgewählt"></span><figcaption>Handy, Café gewählt</figcaption></figure>
+      <figure><span class="geraet"><img src="bilder/a-pc.jpg" width="1440" height="900" alt="Entwurf A am PC: Überschrift „Sie bauen. Google machen wir.“, rechts ein Handy mit dem Google-Eintrag eines Elektrikers"></span><figcaption>PC, Handwerk gewählt</figcaption></figure>
+      <figure><span class="geraet"><img src="bilder/a-szene.jpg" width="1440" height="900" alt="Entwurf A: Preise mit Reitern für fünf Branchen, geöffnet ist Friseur &amp; Kosmetik" loading="lazy"></span><figcaption>PC, Preise je Branche</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section class="band entwurf" id="b" aria-labelledby="b-titel">
   <div class="innen">
-    <div>
+    <div data-auftritt>
       <h2 id="b-titel"><span class="buchstabe" aria-hidden="true">B</span><span class="name">Klartext</span></h2>
       <p class="idee">Hell, blau, riesige Schrift. Mitten im Satz läuft ein kleines Video: Hände setzen einen Ölfilter ein. Weiter unten zeigt ein Regler denselben Google-Eintrag vorher und nachher.</p>
       <dl class="urteil">
@@ -147,7 +150,7 @@ img{display:block;width:100%;height:auto}
       </dl>
       <div class="knoepfe"><a class="knopf" href="b/index.html">Entwurf B öffnen</a><a class="knopf knopf--zweit" href="pc.html#b">Als PC-Ansicht</a></div>
     </div>
-    <div class="bilder">
+    <div class="bilder" data-auftritt>
       <figure><span class="geraet geraet--handy"><img src="bilder/b-handy.jpg" width="780" height="1688" alt="Entwurf B am Handy: helle Seite, große schwarze Schrift mit kleinem Video im Satz, blauer Knopf"></span><figcaption>Handy, erster Bildschirm</figcaption></figure>
       <figure><span class="geraet"><img src="bilder/b-pc.jpg" width="1440" height="900" alt="Entwurf B am PC: zwei Zeilen riesige Schrift über die ganze Breite"></span><figcaption>PC, erster Bildschirm</figcaption></figure>
       <figure><span class="geraet"><img src="bilder/b-szene.jpg" width="1440" height="900" alt="Entwurf B: Vorher-nachher-Regler über einem Google-Eintrag" loading="lazy"></span><figcaption>PC, Vorher-nachher-Regler</figcaption></figure>
@@ -157,7 +160,7 @@ img{display:block;width:100%;height:auto}
 
 <section class="band entwurf" id="c" aria-labelledby="c-titel">
   <div class="innen">
-    <div>
+    <div data-auftritt>
       <h2 id="c-titel"><span class="buchstabe" aria-hidden="true">C</span><span class="name">Prüfstand</span></h2>
       <p class="idee">Wie ein Diagnosegerät in der Halle. Oben druckt sich ein Prüfprotokoll für den Google-Auftritt aus. Darunter Diagnose, Reparatur und Wartung, jedes Kapitel in eigener Farbe.</p>
       <dl class="urteil">
@@ -166,7 +169,7 @@ img{display:block;width:100%;height:auto}
       </dl>
       <div class="knoepfe"><a class="knopf" href="c/index.html">Entwurf C öffnen</a><a class="knopf knopf--zweit" href="pc.html#c">Als PC-Ansicht</a></div>
     </div>
-    <div class="bilder">
+    <div class="bilder" data-auftritt>
       <figure><span class="geraet geraet--handy"><img src="bilder/c-handy.jpg" width="780" height="1688" alt="Entwurf C am Handy: graphitgrau, große schmale Großbuchstaben, orangefarbener Knopf, darunter ein Prüfprotokoll"></span><figcaption>Handy, erster Bildschirm</figcaption></figure>
       <figure><span class="geraet"><img src="bilder/c-pc.jpg" width="1440" height="900" alt="Entwurf C am PC: Überschrift über die ganze Breite, rechts ein Prüfprotokoll mit offenen Punkten"></span><figcaption>PC, erster Bildschirm</figcaption></figure>
       <figure><span class="geraet"><img src="bilder/c-szene.jpg" width="1440" height="900" alt="Entwurf C: orangefarbenes Kapitel Wartung mit Beispiel-Monatsbericht" loading="lazy"></span><figcaption>PC, Kapitel „Wartung“</figcaption></figure>
@@ -175,36 +178,36 @@ img{display:block;width:100%;height:auto}
 </section>
 
 <section class="band gemeinsam" aria-labelledby="gemeinsam-titel">
-  <div class="innen">
-    <h2 class="titel" id="gemeinsam-titel">Was alle drei gleich haben</h2>
+  <div class="innen" data-auftritt>
+    <h2 class="titel" id="gemeinsam-titel">Was in A neu ist</h2>
     <div>
-      <h3>Die Botschaft</h3>
-      <p>Entlastung statt „mehr Kunden“. Viele Werkstätten haben genug Aufträge. Was sie nicht wollen: Arbeit mit Google und verpasste Anrufe, während sie unterm Auto liegen.</p>
+      <h3>Die Branchenwahl</h3>
+      <p>Fünf Felder oben: Kfz-Betrieb, Handwerk, Café &amp; Restaurant, Friseur &amp; Kosmetik, Andere. Die Wahl steckt auch im Link. Mit <a href="a/index.html?branche=gastro">a/?branche=gastro</a> öffnet ihr die Seite gleich für ein Café, etwa vor einem Termin.</p>
     </div>
     <div>
       <h3>Die Reihenfolge</h3>
       <ol class="schritte">
-        <li>Satz, Check-Knopf, Preis ab 299 €</li>
-        <li>Was sich für die Werkstatt ändert</li>
-        <li>Leistungen</li>
-        <li>Zwei Pakete mit festen Preisen</li>
-        <li>Ahmet und Partner, mit Antwort auf „Mich rufen ständig Google-Partner an“</li>
+        <li>Satz, Branchenwahl, Check-Knopf, ab 299 €</li>
+        <li>Wie ein Kunde zu Ihnen findet</li>
+        <li>14 Leistungen, KI-Arbeit gekennzeichnet</li>
+        <li>Preise je Branche</li>
+        <li>Ahmet und Partner</li>
         <li>Kostenloser Check</li>
       </ol>
     </div>
     <div>
       <h3>Die Technik</h3>
-      <p>Jeder Text steht direkt im HTML, so lesen ihn auch KI-Suchmaschinen. Bewegung gibt es nur, wo sie etwas erklärt, und nichts wartet auf eine Animation. Knöpfe leuchten bei Maus und Finger.</p>
+      <p>Alle Preise aller Branchen stehen im HTML, so lesen sie auch KI-Suchmaschinen. Ohne JavaScript stehen die fünf Preistafeln einfach untereinander. Der Durchlauf der Überschrift stoppt bei jeder Berührung.</p>
     </div>
   </div>
 </section>
 
 <section class="band wahl" id="wahl" aria-labelledby="wahl-titel">
-  <div class="innen">
-    <h2 id="wahl-titel">So entscheidet ihr</h2>
+  <div class="innen" data-auftritt>
+    <h2 id="wahl-titel">Was noch offen ist</h2>
     <div>
-      <p>Nicht nach Geschmack, sondern mit zwei, drei Werkstattchefs. Zeigt beim nächsten Besuch die drei Handybilder von oben, jedes fünf Sekunden lang. Danach zwei Fragen: „Was bietet die Firma an?“ und „Was würden Sie als Nächstes tun?“</p>
-      <p>Gewonnen hat der Entwurf, bei dem die Antworten am häufigsten stimmen. Wird es knapp, nehmt C. Das Prüfprotokoll gibt es dann zweimal: auf der Website und als Ausdruck, den ihr nach dem Gespräch an der Theke liegen lasst. Am nächsten an euren Pinterest-Bildern ist A.</p>
+      <p>Die Preise je Branche sind mein Vorschlag. Bestätigt oder ändert vor allem Social Media für 249 € im Monat, die Paketnamen wie „Gastro Sichtbar“ und die Angebote ohne Monatsvertrag, etwa „Gastro-Start“ ab 1.550 €.</p>
+      <p>Social Media steht noch nicht im Produkthandbuch. Bevor wir es verkaufen, braucht es dort Umfang und Ablauf, sonst bieten wir etwas an, das wir noch nicht liefern können. Außerdem fehlen Telefonnummer, Domain, eure Fotos und das Impressum.</p>
     </div>
   </div>
 </section>
@@ -212,20 +215,10 @@ img{display:block;width:100%;height:auto}
 
 <footer class="band fuss">
   <div class="innen">
-    <p>Bilder in den Entwürfen: „Car repair in an auto shop …“ und „Car gear shift in an old vehicle interior …“ von Shixart1985, CC BY 2.0. Video: „Yokota Auto Hobby Shop“, U.S. Air Force, gemeinfrei. Alles über Wikimedia Commons. Schriften: Instrument, Bricolage Grotesque und Sofia Sans, SIL Open Font License.</p>
+    <p>Fotos und Video in den Entwürfen sind Platzhalter von Wikimedia Commons und rawpixel. Urheber und Lizenzen stehen im <a href="a/bildnachweis.html">Bildnachweis von Entwurf A</a> und am Fuß von B und C. Schriften: Instrument, Bricolage Grotesque und Sofia Sans, SIL Open Font License.</p>
   </div>
 </footer>
 
-<script>
-{
-  // Knöpfe leuchten auch beim Antippen kurz auf.
-  document.addEventListener('pointerdown', (e) => {
-    const k = e.target.closest('.knopf');
-    if (!k) return;
-    k.classList.add('glimmt');
-    setTimeout(() => k.classList.remove('glimmt'), 520);
-  });
-}
-</script>
+<script src="assets/entwurf.js" defer></script>
 </body>
 </html>

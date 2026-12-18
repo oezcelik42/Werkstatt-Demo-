@@ -5,15 +5,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entwurf A: Nachtlicht · Ortsbekannt</title>
-<meta name="description" content="Entwurf A für die Website von Ortsbekannt: dunkel, ruhig, ein beleuchtetes Handy als Hauptbild.">
+<meta name="description" content="Entwurf A für die Website von Ortsbekannt: Google-Eintrag, Bewertungen, Website und Social Media für lokale Betriebe, mit Preisen je Branche.">
 <link rel="preload" href="../assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(../assets/fonts/instrument-sans-latin-wght-normal.woff2) format("woff2-variations");font-weight:400 700;font-style:normal;font-display:swap}
 :root{
-  --grund:#0d0c0a; --flaeche:#17150f; --flaeche-2:#211e17;
-  --tinte:#ecebe8; --leise:#a8a093; --dunkel:#5d574d;
+  --grund:#0d0c0a; --flaeche:#17150f; --flaeche-2:#211e17; --flaeche-3:#302b22;
+  --tinte:#ecebe8; --leise:#a8a093;
   --amber:#e3a548; --amber-tinte:#1a1206;
   --gruen:#23784a;
   --rand:clamp(20px,3.2vw,52px);
@@ -24,6 +24,7 @@
   --s-lead:clamp(1.1875rem,1.05rem + 0.55vw,1.5rem);
   --s-kopf:clamp(2.5rem,1.6rem + 3.4vw,4.75rem);
   --s-gross:clamp(3.25rem,1.4rem + 6.6vw,8rem);
+  --s-preis:clamp(2rem,1.6rem + 1vw,2.6rem);
   --weich:cubic-bezier(.2,.7,.2,1);
   color-scheme:dark;
 }
@@ -31,10 +32,12 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--grund);color:var(--tinte);font:400 var(--s-text)/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,video,svg{display:block;max-width:100%}
-img,video{height:auto}
+img{height:auto}
 a{color:inherit}
 p{margin:0}
-h1,h2,h3{margin:0;font-weight:400}
+h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
+ul{margin:0;padding:0;list-style:none}
+[hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 ::selection{background:var(--amber);color:var(--amber-tinte)}
 .nur-leser{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -45,9 +48,16 @@ h1,h2,h3{margin:0;font-weight:400}
 .knopf:active{transform:scale(.97)}
 .knopf svg{width:18px;height:18px;transition:transform .3s var(--weich)}
 .knopf:hover svg{transform:translateX(3px)}
-.textlink{position:relative;display:inline-flex;align-items:center;gap:.5em;min-height:52px;color:var(--tinte);text-decoration:none;font-weight:500;transition:color .2s}
+.textlink{position:relative;display:inline-flex;align-items:center;min-height:52px;color:var(--tinte);text-decoration:none;font-weight:500}
 .textlink::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--weich)}
 .textlink:hover::after,.textlink:focus-visible::after{transform:scaleX(1)}
+
+/* Branchen-Chips: dieselbe Form in der Bühne und bei den Preisen */
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 1.05em;border:0;border-radius:999px;background:var(--flaeche-3);color:var(--tinte);font:500 var(--s-klein)/1 var(--sans);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s,color .25s,box-shadow .35s var(--weich),transform .2s var(--weich)}
+.chip:hover,.chip:focus-visible,.chip.glimmt{box-shadow:0 0 0 4px rgba(227,165,72,.14),0 0 24px 2px rgba(227,165,72,.32)} /* taste-skill-ignore: Leuchten bei Maus und Finger ist Kundenwunsch */
+.chip:active{transform:scale(.96)}
+.chip.zeigt{color:var(--amber)}
+.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--tinte);color:var(--grund)}
 
 /* Kopfzeile */
 .kopf{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px var(--rand)}
@@ -57,17 +67,24 @@ h1,h2,h3{margin:0;font-weight:400}
 .kopf nav a:not(.knopf):hover{opacity:1}
 .kopf .knopf{min-height:44px;font-size:var(--s-klein);padding:0 1.25em}
 
-/* Erster Bildschirm: der Raum ist dunkel, das Handy ist das Licht darin */
+/* Erster Bildschirm: der Ort ist dunkel, das Handy ist das Licht darin */
 .buehne{position:relative;min-height:100svh;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;padding:120px var(--rand) 72px;overflow:hidden}
 .buehne__raum{position:absolute;inset:0;z-index:0}
-.buehne__raum img{width:100%;height:100%;object-fit:cover;object-position:64% 62%;filter:brightness(.27) saturate(.5) contrast(1.08)}
-.buehne__raum::after{content:"";position:absolute;inset:0;background:rgba(13,12,10,.42)}
-.buehne__text{position:relative;z-index:1;grid-column:1 / span 7;max-width:760px}
-.buehne h1{font:400 var(--s-gross)/.92 var(--serif);letter-spacing:-.018em}
-.buehne h1 span{display:block}
-.buehne .lead{margin-top:36px;font-size:var(--s-lead);line-height:1.45;max-width:31ch;color:var(--tinte)}
-.handlung{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:36px}
-.buehne .klein{margin-top:22px;font-size:var(--s-klein);color:var(--leise)}
+.buehne__raum img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.buehne__raum::after{content:"";position:absolute;inset:0;background:rgba(13,12,10,.38)}
+.buehne__text{position:relative;z-index:1;grid-column:1 / span 7;max-width:780px;container-type:inline-size}
+.buehne h1{font:400 var(--s-gross)/.92 var(--serif);font-size:min(var(--s-gross),15.2cqi);letter-spacing:-.018em}
+.buehne h1 > span{display:block}
+.verb{display:inline-block}
+.verb.raus{animation:verbRaus .2s var(--weich) forwards}
+.verb.rein{animation:verbRein .45s var(--weich) both}
+@keyframes verbRaus{to{opacity:0;transform:translateY(-.3em)}}
+@keyframes verbRein{from{opacity:0;transform:translateY(.34em)}to{opacity:1;transform:none}}
+.buehne .lead{margin-top:34px;font-size:var(--s-lead);line-height:1.45;max-width:36ch}
+.wahl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:30px}
+.wahl__titel{margin-right:6px;font-size:var(--s-klein);color:var(--leise)}
+.handlung{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:30px}
+.buehne .klein{margin-top:18px;font-size:var(--s-klein);color:var(--leise)}
 .buehne__handy{position:relative;z-index:1;grid-column:8 / span 5;justify-self:center;transform:translateY(calc(var(--p,0) * -60px))}
 
 /* Das Handy */
@@ -77,43 +94,48 @@ h1,h2,h3{margin:0;font-weight:400}
 .beispiel{position:absolute;right:6%;bottom:2.6%;z-index:3;padding:.25em .7em;border-radius:999px;background:#1b1a17;color:#f5f5f3;font-size:13px;font-weight:600}
 .suche{margin:6% 5% 0;display:flex;align-items:center;gap:.6em;padding:.8em 1em;border-radius:999px;background:#ebe7df;font-weight:500}
 .suche svg{width:1em;height:1em;flex:none;opacity:.6}
-.tippt{display:inline-block;white-space:nowrap;clip-path:inset(0 100% 0 0);animation:tippen 1s steps(19,end) .45s forwards}
+.tippt{display:inline-block;white-space:nowrap}
 .tippt::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:#1b1a17;animation:blinken 1s steps(1) infinite}
+.spielt .tippt{clip-path:inset(0 100% 0 0);animation:tippen 1s steps(var(--n,18),end) .45s forwards}
+.spielt .ergebnis{animation:hoch .8s var(--weich) 1.5s both}
+.spielt .weitere{animation:hoch .8s var(--weich) 1.9s both}
+.spielt.wechsel .tippt{animation-duration:.6s;animation-delay:.1s}
+.spielt.wechsel .ergebnis{animation-duration:.55s;animation-delay:.7s}
+.spielt.wechsel .weitere{animation-duration:.55s;animation-delay:.88s}
 @keyframes tippen{to{clip-path:inset(0 0 0 0)}}
 @keyframes blinken{50%{opacity:0}}
-.ergebnis{margin:5% 5% 0;padding:5%;border-radius:18px;background:#fff;animation:hoch .8s var(--weich) 1.5s both}
 @keyframes hoch{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.fotos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;height:calc(var(--b) * .24);border-radius:12px;overflow:hidden}
+.ergebnis{margin:5% 5% 0;padding:5%;border-radius:18px;background:#fff}
+.fotos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4px;height:calc(var(--b) * .24);border-radius:12px;overflow:hidden;background:#e6e1d7}
 .fotos img{width:100%;height:100%;object-fit:cover}
 .ergebnis__name{margin-top:.7em;font-weight:650;font-size:1.12em;line-height:1.2}
 .sterne{display:flex;align-items:center;gap:.35em;margin-top:.25em}
 .sterne b{font-weight:650}
-.sterne i{font-style:normal;color:#d98b1c;display:inline-flex;gap:.08em}
+.sterne i{display:inline-flex;gap:.08em}
 .st{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;color:#d98b1c}
 .sterne small{font-size:1em;color:#6c675e}
 .ergebnis__art{color:#6c675e}
 .offen{color:var(--gruen);font-weight:600}
 .knoepfchen{display:flex;gap:6px;margin-top:.8em}
-.knoepfchen span{flex:1;text-align:center;padding:.55em 0;border-radius:999px;background:#ebe7df;font-weight:600}
+.knoepfchen span{flex:1;text-align:center;padding:.55em 0;border-radius:999px;background:#ebe7df;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .knoepfchen span:first-child{background:#1b1a17;color:#fff}
 .antwort{margin-top:.8em;padding:.7em .8em;border-radius:12px;background:#f3efe6}
 .antwort b{display:block;font-weight:650}
-.weitere{margin:4% 5% 0;padding:4% 5%;border-radius:18px;background:#fff;opacity:.75;animation:hoch .8s var(--weich) 1.9s both}
+.weitere{margin:4% 5% 0;padding:4% 5%;border-radius:18px;background:#fff;opacity:.75}
 .weitere b{display:block;font-weight:650}
-.weitere span{color:#b2462c;font-weight:600}
+.mangel{color:#b2462c;font-weight:600}
 
 /* Ablauf: drei Momente, das Handy bleibt stehen */
 .ablauf{padding:clamp(96px,11vw,160px) var(--rand) clamp(72px,8vw,120px)}
-.ablauf > h2{font:400 var(--s-kopf)/1 var(--serif);letter-spacing:-.012em;max-width:14ch}
-.ablauf__intro{margin-top:24px;max-width:46ch;font-size:var(--s-lead);line-height:1.45}
-.ablauf__raster{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:clamp(40px,6vw,80px)}
+.ablauf > h2{font:400 var(--s-kopf)/1 var(--serif);letter-spacing:-.012em}
+.ablauf__raster{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;margin-top:clamp(24px,4vw,56px)}
 .ablauf__schritte{grid-column:1 / span 6}
-.schritt{min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:6vh 0}
+.schritt{min-height:66vh;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:6vh 0}
 .schritt h3{font:400 var(--s-gross)/.95 var(--serif);letter-spacing:-.02em;color:#6f685c;transition:color .6s var(--weich)}
-.schritt p{max-width:38ch;font-size:var(--s-lead);line-height:1.5;color:var(--leise);transition:color .6s var(--weich)}
-.schritt .zeit{color:var(--amber);font-weight:600}
-.ablauf[data-aktiv="0"] [data-schritt="0"] :is(h3,p),.ablauf[data-aktiv="1"] [data-schritt="1"] :is(h3,p),.ablauf[data-aktiv="2"] [data-schritt="2"] :is(h3,p){color:var(--tinte)}
-.ablauf[data-aktiv] .schritt .zeit{color:var(--amber)}
+.schritt p{max-width:30ch;font-size:var(--s-lead);line-height:1.45;color:var(--leise);transition:color .6s var(--weich)}
+.schritt p.hinweis{font-size:var(--s-klein);color:var(--leise)}
+.ablauf[data-aktiv="0"] [data-schritt="0"] :is(h3,p:not(.hinweis)),.ablauf[data-aktiv="1"] [data-schritt="1"] :is(h3,p:not(.hinweis)),.ablauf[data-aktiv="2"] [data-schritt="2"] :is(h3,p:not(.hinweis)){color:var(--tinte)}
+.ablauf[data-aktiv="2"] [data-schritt="2"] .hinweis{color:var(--amber)}
 .schritt__bild{display:none}
 .ablauf__handy{grid-column:8 / span 5;position:relative}
 .ablauf__handy .handy{position:sticky;top:calc(50vh - var(--b) * 1.03);margin-left:auto;margin-right:auto}
@@ -121,91 +143,111 @@ h1,h2,h3{margin:0;font-weight:400}
 .schirm{position:absolute;inset:0;opacity:0;transform:translateY(16px) scale(.985);transition:opacity .55s var(--weich),transform .55s var(--weich);background:#f5f5f3}
 .ablauf:not([data-aktiv]) .schirm[data-fuer="0"],.ablauf[data-aktiv="0"] .schirm[data-fuer="0"],.ablauf[data-aktiv="1"] .schirm[data-fuer="1"],.ablauf[data-aktiv="2"] .schirm[data-fuer="2"]{opacity:1;transform:none}
 .leuchte{display:flex;align-items:center;gap:.8em;margin:8% 6% 0;padding:5% 6%;border-radius:16px;background:#1b1a17;color:#f5f5f3}
-.leuchte svg{width:2.6em;height:auto;color:var(--amber);flex:none}
+.leuchte svg{width:2.3em;height:2.3em;color:var(--amber);flex:none}
 .leuchte b{display:block;font-weight:650}
-.vorschlaege{margin:4% 5% 0;padding:0;list-style:none}
+.vorschlaege{margin:4% 5% 0}
 .vorschlaege li{display:flex;align-items:center;gap:.7em;padding:.75em .4em;color:#3a3732}
 .vorschlaege li::before{content:"";width:.5em;height:.5em;border-radius:50%;background:#cfc9be;flex:none}
 .karte{height:30%;background:#e6e1d7;position:relative;overflow:hidden}
 .karte svg{position:absolute;inset:0;width:100%;height:100%}
-.liste{margin:0;padding:3% 5%;list-style:none}
+.liste{padding:3% 5%}
 .liste li{padding:.7em .8em;border-radius:14px;margin-bottom:6px;background:#fff}
-.liste li.erst{background:#fff;box-shadow:0 0 0 2px #1b1a17} /* taste-skill-ignore: Teil der Handy-Ansicht (data-ui) */
+.liste li.erst{box-shadow:0 0 0 2px #1b1a17} /* taste-skill-ignore: Teil der Handy-Ansicht (data-ui) */
 .liste b{display:block;font-weight:650}
-.liste .mangel{color:#b2462c;font-weight:600}
-.anruf{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18% 8% 0;background:#1b1a17;color:#f5f5f3;text-align:center}
+.anruf{height:100%;display:flex;flex-direction:column;align-items:center;padding:18% 8% 0;background:#1b1a17;color:#f5f5f3;text-align:center}
 .anruf .kreis{width:28%;aspect-ratio:1;border-radius:50%;background:#3a352c;display:grid;place-items:center;font:400 1.6em/1 var(--serif)}
 .anruf b{margin-top:.8em;font-weight:650;font-size:1.1em}
 .anruf small{font-size:1em;color:#b9b1a3}
 .notiz{margin-top:14%;width:100%;text-align:left;padding:.9em 1em;border-radius:16px;background:#f5f5f3;color:#1b1a17}
-.notiz b{display:block;margin:0;font-size:1em}
-.ablauf__schluss{margin-top:clamp(40px,6vw,72px);max-width:30ch;font:400 clamp(1.75rem,1.2rem + 1.5vw,2.25rem)/1.2 var(--serif)}
+.notiz b{display:block;font-size:1em}
 
-/* Leistungen */
-.leistungen{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:56px;padding:clamp(96px,11vw,160px) var(--rand) clamp(40px,5vw,80px)}
-.leistungen__kopf{grid-column:1 / span 5}
-.leistungen__kopf h2{font:400 var(--s-kopf)/1 var(--serif);letter-spacing:-.012em}
-.leistungen__kopf p{margin-top:24px;max-width:36ch;font-size:var(--s-lead);line-height:1.45}
-.leistungen__bild{grid-column:7 / span 6;align-self:end}
-.leistungen__bild figure{margin:0}
-.leistungen__bild video,.leistungen__bild img{width:100%;aspect-ratio:2.4/1;object-fit:cover;filter:brightness(.82) contrast(1.06) saturate(.8)}
-.leistungen__bild figcaption{margin-top:12px;font-size:var(--s-klein);color:var(--leise)}
-.gruppen{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;row-gap:48px}
-.gruppe h3{font:600 var(--s-klein)/1.3 var(--sans);color:var(--amber);margin-bottom:18px}
-.gruppe dl{margin:0}
-.gruppe dt{font-weight:600;font-size:1.25em;line-height:1.3;margin-top:22px}
-.gruppe dt:first-child{margin-top:0}
-.gruppe dd{margin:6px 0 0;max-width:34ch}
-.komplett-nur{grid-column:1 / -1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:40px clamp(20px,3vw,44px);background:var(--flaeche)}
-.komplett-nur h3{grid-column:1 / span 3;font:400 clamp(1.6rem,1.2rem + 1vw,2.1rem)/1.1 var(--serif)}
-.komplett-nur ul{grid-column:5 / span 8;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.komplett-nur li b{display:block;font-weight:600}
+/* Leistungen: eine Liste zum Überfliegen, daneben ein Beitrag als Beispiel */
+.leistungen{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:start;padding:clamp(96px,11vw,160px) var(--rand) clamp(48px,6vw,96px)}
+.leistungen__text{grid-column:1 / span 8}
+.leistungen h2{font:400 var(--s-kopf)/1 var(--serif);letter-spacing:-.012em}
+.leistungen__intro{margin-top:24px;max-width:40ch;font-size:var(--s-lead);line-height:1.45}
+.ki{display:inline-block;padding:.1em .5em;border-radius:999px;background:rgba(227,165,72,.17);color:var(--amber);font:650 var(--s-klein)/1.35 var(--sans);vertical-align:.12em}
+.gruppen{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;row-gap:40px;margin-top:clamp(44px,5vw,72px)}
+.gruppe h3{font:600 var(--s-klein)/1.3 var(--sans);color:var(--amber);margin-bottom:10px}
+.gruppe li{padding:9px 0;color:var(--leise);line-height:1.4}
+.gruppe li b{display:flex;flex-wrap:wrap;align-items:center;gap:.45em;color:var(--tinte);font-weight:600;line-height:1.3;margin-bottom:2px}
+.gruppe li b .ki{vertical-align:0}
+.beitrag{grid-column:10 / span 3;justify-self:end;position:relative;margin:clamp(8px,2vw,28px) 0 0;width:min(100%,340px);background:#fff;color:#1b1a17;border-radius:18px;overflow:hidden;font:400 14px/1.4 var(--sans)}
+.beitrag__kopf{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.beitrag__kopf .rund{flex:none;width:34px;height:34px;border-radius:50%;background:#1b1a17;color:#f5f5f3;display:grid;place-items:center;font:600 12px/1 var(--sans)}
+.beitrag__kopf b{display:block;font-weight:650;line-height:1.2}
+.beitrag__kopf small{font-size:12px;color:#6c675e}
+.beitrag img{width:100%;aspect-ratio:1;object-fit:cover}
+.beitrag__leiste{display:flex;gap:14px;padding:11px 14px 4px}
+.beitrag__leiste svg{width:22px;height:22px}
+.beitrag__text{padding:4px 14px 0}
+.beitrag__text b{font-weight:650}
+.beitrag__ki{margin:10px 14px 14px;padding:.55em .75em;border-radius:10px;background:#f3efe6;color:#4d4a43;font-size:12.5px}
+.beitrag .beispiel{top:14px;bottom:auto;right:14px}
 
-/* Preise wie eine Karte */
-.preise{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:clamp(96px,11vw,160px) var(--rand)}
-.preise__kopf{grid-column:1 / span 3}
-.preise__kopf h2{font:400 var(--s-kopf)/1 var(--serif)}
-.preise__kopf img{margin-top:40px;width:100%;aspect-ratio:4/5;object-fit:cover;filter:brightness(.7) contrast(1.08) saturate(.6)}
-.karte-preise{grid-column:5 / span 8;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;row-gap:56px}
-.paket h3{font:400 clamp(1.9rem,1.4rem + 1.2vw,2.6rem)/1.05 var(--serif)}
-.paket .fuer{margin-top:12px;color:var(--leise);max-width:32ch}
-.posten{margin:28px 0 0;padding:0;list-style:none}
-.posten li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-variant-numeric:tabular-nums}
-.posten li b{font-weight:600}
-.posten li.haupt{font-size:1.35em;padding-bottom:14px}
-.posten li.haupt b{font:400 1.5em/1 var(--serif)}
-.paket h4{margin:28px 0 8px;font:600 var(--s-klein)/1.3 var(--sans);color:var(--leise)}
-.paket ul.inhalt{margin:0;padding:0 0 0 1.1em}
-.paket ul.inhalt li{margin:5px 0}
-.preise__fuss{grid-column:5 / span 8;margin-top:48px;color:var(--leise);max-width:62ch;font-size:var(--s-klein)}
+/* Preise nach Branche */
+.preise{padding:clamp(96px,11vw,160px) var(--rand)}
+.preise__kopf{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.preise__kopf h2{grid-column:1 / span 7;font:400 var(--s-kopf)/1 var(--serif);letter-spacing:-.012em}
+.preise__kopf p{grid-column:8 / span 5;max-width:34ch;font-size:var(--s-lead);line-height:1.45}
+.reiter{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(36px,4vw,56px)}
+.tafeln{margin-top:clamp(28px,3vw,44px)}
+.tafel{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:32px;align-items:start;scroll-margin-top:24px}
+.js .tafel{scroll-margin-top:150px}
+.tafel + .tafel{margin-top:clamp(72px,9vw,120px)}
+.js .tafel + .tafel{margin-top:0}
+.tafel.neu > *{animation:hoch .55s var(--weich) both}
+.tafel.neu > :nth-child(2){animation-delay:.07s}
+.tafel__bild{grid-column:1 / span 4;width:100%;aspect-ratio:4/5;object-fit:cover;filter:brightness(.82) contrast(1.05) saturate(.75)}
+.tafel__inhalt{grid-column:6 / span 7}
+.tafel h3{font:400 var(--s-preis)/1.05 var(--serif)}
+.tafel__fuer{margin-top:8px;color:var(--leise)}
+.pakete{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;row-gap:40px;margin-top:32px}
+.paket h4{font:600 var(--s-text)/1.3 var(--sans)}
+.posten{margin-top:12px}
+.posten li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:5px 0;font-variant-numeric:tabular-nums}
+.posten li b{font-weight:600;white-space:nowrap}
+.posten li.haupt{padding-bottom:10px}
+.posten li.haupt b{font:400 var(--s-preis)/1 var(--serif)}
+.inhalt{margin-top:14px;padding-left:1.1em;list-style:disc}
+.inhalt li{margin:4px 0}
+.inhalt li::marker{color:var(--amber)}
+.einmalig{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:baseline;margin-top:36px;padding:20px 24px;background:var(--flaeche)}
+.einmalig b{font-weight:600}
+.einmalig__preis{font:400 var(--s-preis)/1 var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dazu__titel{margin-top:30px;font:600 var(--s-klein)/1.3 var(--sans);color:var(--leise)}
+.dazu{margin-top:6px}
+.dazu li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;font-variant-numeric:tabular-nums}
+.dazu li b{font-weight:600;white-space:nowrap}
+.preise__fuss{margin-top:48px;max-width:62ch;color:var(--leise);font-size:var(--s-klein)}
 
 /* Über uns: eingesetzte Fläche */
 .wir{margin:0 20px;background:var(--flaeche);display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:clamp(56px,6vw,96px) clamp(24px,4vw,64px) 0;overflow:hidden}
 .wir__links{grid-column:1 / span 6;display:flex;flex-direction:column}
 .wir h2{font:400 var(--s-kopf)/1 var(--serif);letter-spacing:-.012em}
-.wir h2 .zeile{display:block}
 .portrait{margin:56px 0 0;width:min(100%,440px);aspect-ratio:4/5;border-radius:220px 220px 0 0;background:var(--flaeche-2);display:grid;place-items:center;text-align:center;color:var(--leise);padding:24px}
-.portrait b{display:block;font:400 1.6em/1.1 var(--serif);color:var(--tinte)}
-.wir__rechts{grid-column:8 / span 5;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-bottom:clamp(56px,6vw,96px)}
-.wir__rechts h3{font:600 1.35em/1.25 var(--sans);margin-bottom:10px}
+.portrait b{display:block;font:400 var(--s-preis)/1.1 var(--serif);color:var(--tinte)}
+.wir__rechts{grid-column:8 / span 5;display:flex;flex-direction:column;justify-content:center;gap:44px;padding-bottom:clamp(56px,6vw,96px)}
+.wir__rechts h3{font:600 var(--s-lead)/1.25 var(--sans);margin-bottom:10px}
 .wir__rechts .knopf{align-self:flex-start}
 
 /* Prüfen */
 .pruefen{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:48px;align-items:center;padding:clamp(96px,11vw,160px) var(--rand)}
 .pruefen__text{grid-column:1 / span 7}
 .pruefen h2{font:400 var(--s-kopf)/1 var(--serif);max-width:16ch}
-.pruefen__text > p{margin-top:20px;max-width:44ch;font-size:var(--s-lead);line-height:1.45}
+.pruefen__text > p{margin-top:20px;max-width:40ch;font-size:var(--s-lead);line-height:1.45}
 .formular{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;max-width:720px}
 .formular label{flex:1 1 320px}
 .formular input{width:100%;min-height:56px;padding:0 22px;border-radius:999px;border:0;background:var(--flaeche-2);color:var(--tinte);font:500 var(--s-text)/1 var(--sans)}
 .formular input::placeholder{color:#8d857a}
 .formular .knopf{min-height:56px}
 .pruefen small{display:block;margin-top:14px;font-size:var(--s-klein);color:var(--leise)}
+.check-hinweis{margin-top:14px;font-weight:600}
 .auswertung{grid-column:9 / span 4;background:var(--flaeche);padding:26px 24px 28px;font-size:15px;line-height:1.4}
 .auswertung__kopf{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
 .auswertung__kopf b{font:400 1.75rem/1.1 var(--serif)}
 .auswertung__kopf span{padding:.2em .7em;border-radius:999px;background:var(--flaeche-2);font-size:13px;font-weight:600}
-.auswertung ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.auswertung ul{display:grid;gap:6px}
 .auswertung li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:var(--flaeche-2)}
 .auswertung em{flex:none;font-style:normal;font-weight:650;font-size:13px;padding:.2em .7em;border-radius:999px}
 .auswertung .ff{background:var(--amber);color:var(--amber-tinte)}
@@ -216,8 +258,8 @@ h1,h2,h3{margin:0;font-weight:400}
 .fuss nav{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
 .fuss nav a{text-decoration:none;color:var(--tinte)}
 .fuss p:last-child{text-align:right}
-.nachweis{margin:0 var(--rand);padding:0 0 28px;font-size:13px;color:var(--leise);max-width:60ch}
-.nachweis a{color:var(--leise)}
+.nachweis{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;margin:0 var(--rand);padding:0 0 20px;font-size:var(--s-klein)}
+.nachweis a{display:inline-flex;align-items:center;min-height:44px;color:var(--leise)}
 
 /* Auftritt */
 .js [data-auftritt] > *{opacity:0;transform:translateY(24px);transition:opacity .8s var(--weich),transform .8s var(--weich);transition-delay:calc(var(--i,0) * 80ms)}
@@ -230,14 +272,12 @@ h1,h2,h3{margin:0;font-weight:400}
   .buehne__handy{grid-column:1 / span 12;margin-top:56px}
   .ablauf__schritte{grid-column:1 / span 7}
   .ablauf__handy{grid-column:8 / span 5}
-  .karte-preise{grid-column:1 / -1;margin-top:40px}
-  .preise__kopf{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end}
-  .preise__kopf img{margin:0}
-  .preise__fuss{grid-column:1 / -1}
-  .komplett-nur h3{grid-column:1 / -1;margin-bottom:20px}
-  .komplett-nur ul{grid-column:1 / -1}
-  .leistungen__kopf{grid-column:1 / span 6}
-  .leistungen__bild{grid-column:7 / span 6}
+  .leistungen__text{grid-column:1 / -1}
+  .beitrag{grid-column:1 / -1;justify-self:center;margin-top:56px}
+  .preise__kopf h2,.preise__kopf p{grid-column:1 / -1}
+  .preise__kopf p{margin-top:20px}
+  .tafel__bild{grid-column:1 / -1;aspect-ratio:16/7}
+  .tafel__inhalt{grid-column:1 / -1}
   .pruefen__text{grid-column:1 / span 12}
   .auswertung{grid-column:1 / span 8}
 }
@@ -245,23 +285,25 @@ h1,h2,h3{margin:0;font-weight:400}
   .kopf nav a:not(.knopf){display:none}
   .marke{font-size:26px}
   .buehne{padding-top:104px;align-content:start}
-  .buehne .lead{margin-top:24px}
+  .buehne .lead{margin-top:22px}
+  .wahl{margin-top:24px;gap:8px 6px}
+  .wahl__titel{flex-basis:100%;margin:0 0 2px}
+  .chip{padding:0 .95em}
+  .handlung{margin-top:24px}
   .handy{--b:min(78vw,300px)}
-  .buehne__handy{margin-top:48px}
+  .buehne__handy{margin-top:44px}
   .ablauf__raster{display:block}
   .ablauf__handy{display:none}
-  .schritt{min-height:0;padding:48px 0 0;gap:16px}
-  .schritt h3{color:var(--tinte)}
-  .schritt p{color:var(--tinte)}
+  .schritt{min-height:0;padding:48px 0 0;gap:14px}
+  .schritt h3,.schritt p:not(.hinweis){color:var(--tinte)}
   .schritt__bild{display:block;margin-top:12px}
   .schritt__bild .handy{--b:min(74vw,290px);aspect-ratio:9/12.5;border-radius:calc(var(--b) * .12) calc(var(--b) * .12) 0 0;padding-bottom:0}
   .schritt__bild .bildschirm{border-radius:calc(var(--b) * .09) calc(var(--b) * .09) 0 0}
-  .leistungen__kopf,.leistungen__bild{grid-column:1 / -1}
-  .gruppen{grid-template-columns:1fr}
-  .komplett-nur ul{grid-template-columns:1fr}
-  .karte-preise{grid-template-columns:1fr}
-  .preise__kopf{display:block}
-  .preise__kopf img{margin-top:28px;width:70%}
+  .gruppen{grid-template-columns:1fr;row-gap:32px}
+  .beitrag{justify-self:center}
+  .tafel__bild{aspect-ratio:3/2}
+  .pakete{grid-template-columns:1fr}
+  .einmalig{grid-template-columns:1fr;padding:18px 20px}
   .wir{margin:0 10px;display:flex;flex-direction:column;padding:48px 20px 0}
   .wir__links{display:contents}
   .wir h2{order:0;font-size:clamp(2.25rem,8.5vw,3rem)}
@@ -274,14 +316,15 @@ h1,h2,h3{margin:0;font-weight:400}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
-  .tippt{clip-path:none}
+  .spielt .tippt{clip-path:none}
   .js [data-auftritt] > *{opacity:1;transform:none}
   .buehne__handy{transform:none}
 }
-.check-hinweis{margin-top:14px;font-weight:600}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="stern" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></symbol><symbol id="lupe" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="karte" viewBox="0 0 300 120"><path d="M-10 84 C60 70 120 96 190 76 S290 60 320 66" stroke="#c9d6dc" stroke-width="14" fill="none"/><path d="M40 -10 L90 130 M170 -10 L150 130 M-10 40 L320 30" stroke="#fff" stroke-width="6" fill="none"/><circle cx="96" cy="46" r="9" fill="#1b1a17"/><circle cx="176" cy="58" r="7" fill="#8a8378"/><circle cx="230" cy="38" r="7" fill="#8a8378"/></symbol></svg>
+
 <header class="kopf">
   <a class="marke" href="#">Ortsbekannt</a>
   <nav aria-label="Hauptnavigation">
@@ -293,32 +336,41 @@ h1,h2,h3{margin:0;font-weight:400}
 </header>
 
 <main>
-<section class="buehne" data-szene aria-labelledby="titel">
-  <div class="buehne__raum" aria-hidden="true"><img src="../assets/medien/werkstatt-buehne.jpg" alt="" width="1920" height="1280" fetchpriority="high"></div>
+<section class="buehne" aria-labelledby="titel">
+  <div class="buehne__raum" aria-hidden="true"><img src="../assets/medien/ort-moerfelden.jpg" alt="" width="1920" height="1280" fetchpriority="high"></div>
   <div class="buehne__text">
-    <h1 id="titel"><span>Sie schrauben.</span><span>Google machen wir.</span></h1>
-    <p class="lead">Wir richten Ihren Google-Eintrag ein, beantworten jede Bewertung und halten alles aktuell. Für freie Werkstätten im Kreis Groß-Gerau und drumherum.</p>
-    <div class="handlung">
+    <h1 id="titel"><span>Sie <span class="verb" data-verb>packen an</span>.</span><span>Google machen wir.</span></h1>
+    <p class="lead" style="--i:1">Wir pflegen Ihren Google-Eintrag, beantworten Ihre Bewertungen und posten für Sie auf Instagram.</p>
+    <div class="wahl" role="group" aria-labelledby="wahl-titel" data-wahl style="--i:2">
+      <span class="wahl__titel" id="wahl-titel">Ihr Betrieb:</span>
+      <a class="chip" href="#preis-kfz" data-branche="kfz">Kfz-Betrieb</a>
+      <a class="chip" href="#preis-handwerk" data-branche="handwerk">Handwerk</a>
+      <a class="chip" href="#preis-gastro" data-branche="gastro">Café &amp; Restaurant</a>
+      <a class="chip" href="#preis-salon" data-branche="salon">Friseur &amp; Kosmetik</a>
+      <a class="chip" href="#preis-andere" data-branche="andere">Andere</a>
+    </div>
+    <div class="handlung" style="--i:3">
       <a class="knopf" href="#pruefen">Kostenlos prüfen <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a class="textlink" href="#preise">Preise ansehen</a>
     </div>
-    <p class="klein">Ab 299&nbsp;€ im Monat, netto. Von Ahmet und Partner aus Mörfelden-Walldorf.</p>
+    <p class="klein" style="--i:4">Ab 299&nbsp;€ im Monat, netto. Ahmet und Partner aus Mörfelden-Walldorf.</p>
+    <p class="nur-leser" aria-live="polite" data-ansage></p>
   </div>
   <div class="buehne__handy">
-    <div class="handy" data-ui role="img" aria-label="Beispiel am Handy: Suche nach einer Werkstatt in Raunheim, oben steht ein vollständiger Eintrag mit 4,8 Sternen, Öffnungszeiten, Fotos und beantworteter Bewertung.">
-      <div class="bildschirm" aria-hidden="true">
-        <div class="zeile-oben"><span>7:42</span><span>5G</span></div>
-        <div class="suche"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="tippt">werkstatt raunheim</span></div>
+    <div class="handy" data-ui role="img" aria-label="Beispiel am Handy: Google-Suche nach einem Betrieb in der Nähe. Oben ein vollständiger Eintrag mit Fotos, Sternen, Öffnungszeiten und beantworteter Bewertung, darunter ein Betrieb, bei dem etwas fehlt.">
+      <div class="bildschirm spielt" aria-hidden="true" data-buehne-handy style="--n:16">
+        <div class="zeile-oben"><span data-f="uhr">9:12</span><span>5G</span></div>
+        <div class="suche"><svg viewBox="0 0 20 20"><use href="#lupe"/></svg><span class="tippt" data-f="suche">blumen mörfelden</span></div>
         <div class="ergebnis">
-          <div class="fotos"><img src="../assets/medien/werkstatt-hoch.jpg" alt=""><img src="../assets/medien/schaltknauf.jpg" alt=""><img src="../assets/medien/haende-filter.jpg" alt=""></div>
-          <p class="ergebnis__name">Kfz-Meisterbetrieb Muster</p>
-          <p class="sterne"><b>4,8</b><i><svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg><svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg><svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg><svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg><svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg></i><small>(112)</small></p>
-          <p class="ergebnis__art">Kfz-Werkstatt · Raunheim</p>
-          <p><span class="offen">Geöffnet</span> · schließt um 18:00</p>
-          <div class="knoepfchen"><span>Anrufen</span><span>Route</span><span>Website</span></div>
-          <div class="antwort"><b>Antwort des Inhabers</b>Danke für Ihr Vertrauen, gute Fahrt!</div>
+          <div class="fotos"><img data-f-src="fotos.0" src="../assets/medien/laden-abend.jpg" alt="" width="400" height="240"><img data-f-src="fotos.1" src="../assets/medien/laden-blumen.jpg" alt="" width="200" height="240"><img data-f-src="fotos.2" src="../assets/medien/laden-pflanzen.jpg" alt="" width="200" height="240"></div>
+          <p class="ergebnis__name" data-f="name">Blumen Muster</p>
+          <p class="sterne"><b data-f="note">4,9</b><i><svg class="st"><use href="#stern"/></svg><svg class="st"><use href="#stern"/></svg><svg class="st"><use href="#stern"/></svg><svg class="st"><use href="#stern"/></svg><svg class="st"><use href="#stern"/></svg></i><small data-f="anzahl">(64)</small></p>
+          <p class="ergebnis__art" data-f="art">Blumenladen · Mörfelden</p>
+          <p><span class="offen">Geöffnet</span> · <span data-f="zeiten">schließt um 18:30</span></p>
+          <div class="knoepfchen"><span>Anrufen</span><span>Route</span><span data-f="knopf3">Website</span></div>
+          <div class="antwort"><b>Antwort des Inhabers</b><span data-f="antwort">Danke, das freut uns! Bis zum nächsten Strauß.</span></div>
         </div>
-        <div class="weitere"><b>Autoservice Beispiel</b>4,6 <svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg> (9) · <span>Öffnungszeiten fehlen</span></div>
+        <div class="weitere"><b data-f="w.name">Floristik Beispiel</b><span data-f="w.note">4,5</span> <svg class="st"><use href="#stern"/></svg> <span data-f="w.anzahl">(7)</span> · <span class="mangel" data-f="w.mangel">keine Fotos</span></div>
         <span class="beispiel">Beispiel</span>
       </div>
     </div>
@@ -327,35 +379,39 @@ h1,h2,h3{margin:0;font-weight:400}
 
 <section class="ablauf" id="ablauf" data-ablauf aria-labelledby="ablauf-titel">
   <h2 id="ablauf-titel">Wie ein Kunde zu Ihnen findet</h2>
-  <p class="ablauf__intro">Drei Momente am Handy entscheiden, ob er bei Ihnen landet oder bei der Werkstatt nebenan.</p>
   <div class="ablauf__raster">
     <div class="ablauf__schritte">
       <article class="schritt" data-schritt="0">
         <h3>Gesucht.</h3>
-        <p><span class="zeit">Dienstag, 7:42 Uhr.</span> Auf der B43 bei Raunheim leuchtet die Motorkontrolle. Der Fahrer hält an und tippt: Werkstatt in der Nähe.</p>
+        <p>Jemand braucht Sie. Jetzt, am Handy.</p>
         <div class="schritt__bild" aria-hidden="true"><div class="handy" data-ui><div class="bildschirm">
-          <div class="zeile-oben"><span>7:42</span><span>5G</span></div>
-          <div class="leuchte"><svg viewBox="0 0 48 30"><path fill="currentColor" d="M13 6h9V3h-6V0h16v3h-6v3h7l4 4h3V7h5v15h-5v-3h-3l-5 6H15l-4-4H6v4H2V10h4v4h4z"/></svg><span><b>Motorkontrolle</b>Bitte Werkstatt aufsuchen</span></div>
-          <div class="suche"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>werkstatt in der nähe</span></div>
-          <ul class="vorschlaege"><li>werkstatt in der nähe geöffnet</li><li>kfz werkstatt raunheim</li></ul>
+          <div class="zeile-oben"><span data-f="uhr">9:12</span><span>5G</span></div>
+          <div class="leuchte"><svg data-f-icon viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h18v4.5H3zm1.5 5.5h6.5V22H4.5zm8.5 0h6.5V22H13zM11 8h2v14h-2zM12 7.6C9.6 7.6 6.3 7.3 6.3 5c0-1.4 1-2.4 2.4-2.4C10.7 2.6 12 5.3 12 7.6zm0 0c0-2.3 1.3-5 3.3-5 1.4 0 2.4 1 2.4 2.4 0 2.3-3.3 2.6-5.7 2.6z"/></svg><span><b data-f="anlass.titel">Geburtstag morgen</b><span data-f="anlass.text">Blumen fehlen noch</span></span></div>
+          <div class="suche"><svg viewBox="0 0 20 20"><use href="#lupe"/></svg><span data-f="suche0">blumen in der nähe</span></div>
+          <ul class="vorschlaege"><li data-f="vor.0">blumenladen geöffnet</li><li data-f="vor.1">blumen mörfelden</li></ul>
           <span class="beispiel">Beispiel</span>
         </div></div></div>
       </article>
       <article class="schritt" data-schritt="1">
         <h3>Gefunden.</h3>
-        <p><span class="zeit">Zehn Sekunden später.</span> Drei Werkstätten stehen oben. Er entscheidet in Sekunden: Wer Öffnungszeiten, Fotos und beantwortete Bewertungen zeigt, wirkt verlässlich.</p>
+        <p>Wer Fotos, Öffnungszeiten und Antworten zeigt, wirkt verlässlicher.</p>
         <div class="schritt__bild" aria-hidden="true"><div class="handy" data-ui><div class="bildschirm">
-          <div class="karte"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><path d="M-10 84 C60 70 120 96 190 76 S290 60 320 66" stroke="#c9d6dc" stroke-width="14" fill="none"/><path d="M40 -10 L90 130 M170 -10 L150 130 M-10 40 L320 30" stroke="#fff" stroke-width="6" fill="none"/><circle cx="96" cy="46" r="9" fill="#1b1a17"/><circle cx="176" cy="58" r="7" fill="#8a8378"/><circle cx="230" cy="38" r="7" fill="#8a8378"/></svg></div>
-          <ul class="liste"><li class="erst"><b>Kfz-Meisterbetrieb Muster</b>4,8 <svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg> (112) · <span class="offen">Geöffnet</span></li><li><b>Autoservice Beispiel</b>4,6 <svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg> (9) · <span class="mangel">Öffnungszeiten fehlen</span></li><li><b>Reifendienst Beispiel</b>4,9 <svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg> (31) · <span class="mangel">keine Fotos</span></li></ul>
+          <div class="karte"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#karte"/></svg></div>
+          <ul class="liste">
+            <li class="erst"><b data-f="liste.0.0">Blumen Muster</b><span data-f="liste.0.1">4,9</span> <svg class="st"><use href="#stern"/></svg> <span data-f="liste.0.2">(64)</span> · <span class="offen">Geöffnet</span></li>
+            <li><b data-f="liste.1.0">Floristik Beispiel</b><span data-f="liste.1.1">4,5</span> <svg class="st"><use href="#stern"/></svg> <span data-f="liste.1.2">(7)</span> · <span class="mangel" data-f="liste.1.3">keine Fotos</span></li>
+            <li><b data-f="liste.2.0">Gärtnerei Beispiel</b><span data-f="liste.2.1">4,7</span> <svg class="st"><use href="#stern"/></svg> <span data-f="liste.2.2">(19)</span> · <span class="mangel" data-f="liste.2.3">Öffnungszeiten fehlen</span></li>
+          </ul>
           <span class="beispiel">Beispiel</span>
         </div></div></div>
       </article>
       <article class="schritt" data-schritt="2">
         <h3>Angerufen.</h3>
-        <p><span class="zeit">7:43 Uhr.</span> Er ruft an. Liegen gerade alle unterm Auto, nimmt bei Werkstatt Komplett ab Januar 2027 unser Telefonassistent ab, eine KI, und schickt Ihnen sofort eine Notiz.</p>
+        <p>Keine Hand frei? Unsere Telefon-KI nimmt ab und schickt Ihnen eine Notiz.</p>
+        <p class="hinweis">Im Paket Komplett, ab Januar 2027.</p>
         <div class="schritt__bild" aria-hidden="true"><div class="handy" data-ui><div class="bildschirm">
-          <div class="anruf"><div class="kreis">KM</div><b>Kfz-Meisterbetrieb Muster</b><small>Anruf · 00:14</small>
-            <div class="notiz"><b>Notiz vom Telefonassistenten (KI)</b>Motorkontrolle leuchtet, Kombi von 2016. Bittet um Rückruf bis 10 Uhr.</div></div>
+          <div class="anruf"><div class="kreis" data-f="kurz">BM</div><b data-f="name">Blumen Muster</b><small>Anruf · 00:14</small>
+            <div class="notiz"><b>Notiz vom Telefonassistenten (KI)</b><span data-f="notiz">Strauß für Samstag, etwa 30 Euro, mit Karte. Bittet um Rückruf.</span></div></div>
           <span class="beispiel">Beispiel</span>
         </div></div></div>
       </article>
@@ -363,102 +419,204 @@ h1,h2,h3{margin:0;font-weight:400}
     <div class="ablauf__handy" aria-hidden="true">
       <div class="handy" data-ui><div class="bildschirm">
         <div class="schirm" data-fuer="0">
-          <div class="zeile-oben"><span>7:42</span><span>5G</span></div>
-          <div class="leuchte"><svg viewBox="0 0 48 30"><path fill="currentColor" d="M13 6h9V3h-6V0h16v3h-6v3h7l4 4h3V7h5v15h-5v-3h-3l-5 6H15l-4-4H6v4H2V10h4v4h4z"/></svg><span><b>Motorkontrolle</b>Bitte Werkstatt aufsuchen</span></div>
-          <div class="suche"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>werkstatt in der nähe</span></div>
-          <ul class="vorschlaege"><li>werkstatt in der nähe geöffnet</li><li>kfz werkstatt raunheim</li><li>werkstatt rüsselsheim</li></ul>
+          <div class="zeile-oben"><span data-f="uhr">9:12</span><span>5G</span></div>
+          <div class="leuchte"><svg data-f-icon viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h18v4.5H3zm1.5 5.5h6.5V22H4.5zm8.5 0h6.5V22H13zM11 8h2v14h-2zM12 7.6C9.6 7.6 6.3 7.3 6.3 5c0-1.4 1-2.4 2.4-2.4C10.7 2.6 12 5.3 12 7.6zm0 0c0-2.3 1.3-5 3.3-5 1.4 0 2.4 1 2.4 2.4 0 2.3-3.3 2.6-5.7 2.6z"/></svg><span><b data-f="anlass.titel">Geburtstag morgen</b><span data-f="anlass.text">Blumen fehlen noch</span></span></div>
+          <div class="suche"><svg viewBox="0 0 20 20"><use href="#lupe"/></svg><span data-f="suche0">blumen in der nähe</span></div>
+          <ul class="vorschlaege"><li data-f="vor.0">blumenladen geöffnet</li><li data-f="vor.1">blumen mörfelden</li><li data-f="vor.2">strauß bestellen walldorf</li></ul>
         </div>
         <div class="schirm" data-fuer="1">
-          <div class="karte"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><path d="M-10 84 C60 70 120 96 190 76 S290 60 320 66" stroke="#c9d6dc" stroke-width="14" fill="none"/><path d="M40 -10 L90 130 M170 -10 L150 130 M-10 40 L320 30" stroke="#fff" stroke-width="6" fill="none"/><circle cx="96" cy="46" r="9" fill="#1b1a17"/><circle cx="176" cy="58" r="7" fill="#8a8378"/><circle cx="230" cy="38" r="7" fill="#8a8378"/></svg></div>
-          <ul class="liste"><li class="erst"><b>Kfz-Meisterbetrieb Muster</b>4,8 <svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg> (112) · <span class="offen">Geöffnet</span></li><li><b>Autoservice Beispiel</b>4,6 <svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg> (9) · <span class="mangel">Öffnungszeiten fehlen</span></li><li><b>Reifendienst Beispiel</b>4,9 <svg class="st" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.3 5.8L10 14.5l-5.3 2.9L6 11.6l-4.4-4 5.9-.6z"/></svg> (31) · <span class="mangel">keine Fotos</span></li></ul>
+          <div class="karte"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><use href="#karte"/></svg></div>
+          <ul class="liste">
+            <li class="erst"><b data-f="liste.0.0">Blumen Muster</b><span data-f="liste.0.1">4,9</span> <svg class="st"><use href="#stern"/></svg> <span data-f="liste.0.2">(64)</span> · <span class="offen">Geöffnet</span></li>
+            <li><b data-f="liste.1.0">Floristik Beispiel</b><span data-f="liste.1.1">4,5</span> <svg class="st"><use href="#stern"/></svg> <span data-f="liste.1.2">(7)</span> · <span class="mangel" data-f="liste.1.3">keine Fotos</span></li>
+            <li><b data-f="liste.2.0">Gärtnerei Beispiel</b><span data-f="liste.2.1">4,7</span> <svg class="st"><use href="#stern"/></svg> <span data-f="liste.2.2">(19)</span> · <span class="mangel" data-f="liste.2.3">Öffnungszeiten fehlen</span></li>
+          </ul>
         </div>
         <div class="schirm" data-fuer="2">
-          <div class="anruf"><div class="kreis">KM</div><b>Kfz-Meisterbetrieb Muster</b><small>Anruf · 00:14</small>
-            <div class="notiz"><b>Notiz vom Telefonassistenten (KI)</b>Motorkontrolle leuchtet, Kombi von 2016. Bittet um Rückruf bis 10 Uhr.</div></div>
+          <div class="anruf"><div class="kreis" data-f="kurz">BM</div><b data-f="name">Blumen Muster</b><small>Anruf · 00:14</small>
+            <div class="notiz"><b>Notiz vom Telefonassistenten (KI)</b><span data-f="notiz">Strauß für Samstag, etwa 30 Euro, mit Karte. Bittet um Rückruf.</span></div></div>
         </div>
         <span class="beispiel">Beispiel</span>
       </div></div>
     </div>
   </div>
-  <p class="ablauf__schluss">Um alle drei Momente kümmern wir uns. Sie bleiben in der Halle.</p>
 </section>
 
 <section class="leistungen" id="leistungen" aria-labelledby="leistungen-titel">
-  <div class="leistungen__kopf" data-auftritt>
-    <h2 id="leistungen-titel">Das übernehmen wir</h2>
-    <p>Beim Besuch laden Sie uns in drei Minuten am Handy zu Ihrem Google-Eintrag ein. Den Rest machen wir. Nach zwei Wochen steht alles.</p>
-  </div>
-  <div class="leistungen__bild" data-auftritt>
-    <figure>
-      <video data-schleife muted loop playsinline preload="metadata" poster="../assets/medien/haende-filter.jpg" width="576" height="240" aria-label="Hände setzen einen Ölfilter ein"><source src="../assets/medien/haende-filter.mp4" type="video/mp4"></video>
-      <figcaption>Ihre Arbeit. Um den Rest kümmern wir uns.</figcaption>
-    </figure>
-  </div>
-  <div class="gruppen" data-auftritt>
-    <div class="gruppe">
-      <h3>Bei Google</h3>
-      <dl>
-        <dt>Ihr Google-Eintrag</dt><dd>Vollständig, mit Fotos, Leistungen, Öffnungszeiten und Feiertagen. Fremde Änderungen fangen wir ab.</dd>
-        <dt>Einheitliche Einträge</dt><dd>Name, Adresse und Telefon stehen in 10 bis 15 Verzeichnissen gleich.</dd>
-      </dl>
+  <div class="leistungen__text">
+    <div data-auftritt>
+      <h2 id="leistungen-titel">Das übernehmen wir</h2>
+      <p class="leistungen__intro">Wo <span class="ki">KI</span> steht, schreibt die KI den Entwurf. Wir prüfen ihn, bevor etwas online geht.</p>
     </div>
-    <div class="gruppe">
-      <h3>Bei Ihren Kunden</h3>
-      <dl>
-        <dt>Bewertungen</dt><dd>Ein Aufsteller mit QR-Code für die Theke. Wir beantworten jede Bewertung binnen zwei Werktagen.</dd>
-        <dt>Schlechte Bewertungen</dt><dd>Bevor wir darauf antworten, rufen wir Sie an.</dd>
-      </dl>
-    </div>
-    <div class="gruppe">
-      <h3>Überall sonst</h3>
-      <dl>
-        <dt>KI-Sichtbarkeit</dt><dd>ChatGPT und andere KI-Assistenten sollen Sie mit der richtigen Adresse nennen. Wir messen jeden Monat, wie oft. Garantieren kann das niemand.</dd>
-        <dt>Monatsbericht</dt><dd>Eine Seite: Anrufe über Google, Routenanfragen, neue Bewertungen. In normalen Worten.</dd>
-      </dl>
+    <div class="gruppen" data-auftritt>
+      <div class="gruppe">
+        <h3>Bei Google</h3>
+        <ul>
+          <li><b>Google-Eintrag</b>immer vollständig und aktuell</li>
+          <li><b>Bewertungen <span class="ki">KI</span></b>jede bekommt eine Antwort</li>
+          <li><b>Verzeichnisse</b>überall dieselben Daten</li>
+          <li><b>KI-Suche</b>damit ChatGPT &amp; Co. Sie kennen</li>
+          <li><b>Monatsbericht</b>eine Seite, klar formuliert</li>
+        </ul>
+      </div>
+      <div class="gruppe">
+        <h3>Im Netz</h3>
+        <ul>
+          <li><b>Website</b>fürs Handy, mit Anfrage</li>
+          <li><b>Social Media <span class="ki">KI</span></b>8 Beiträge im Monat</li>
+          <li><b>Reels <span class="ki">KI</span></b>kurze Videos mit Untertiteln</li>
+          <li><b>Fotos</b>20 Bilder, vor Ort gemacht</li>
+        </ul>
+      </div>
+      <div class="gruppe">
+        <h3>Im Betrieb</h3>
+        <ul>
+          <li><b>Telefon-KI</b>nimmt ab, wenn keiner kann. Ab 2027.</li>
+          <li><b>Terminerinnerung</b>per SMS oder E-Mail</li>
+          <li><b>Drucksachen</b>Speisekarte, Flyer, Gutscheine</li>
+          <li><b>Personal finden</b>Stellenanzeige und Karriereseite</li>
+          <li><b>Zweisprachig <span class="ki">KI</span></b>Deutsch und Türkisch</li>
+        </ul>
+      </div>
     </div>
   </div>
-  <div class="komplett-nur" data-auftritt>
-    <h3>Nur bei Werkstatt Komplett</h3>
-    <ul>
-      <li><b>Website fürs Handy</b>mit Terminanfrage</li>
-      <li><b>20 Fotos</b>aus Ihrem Betrieb, an einem Termin vor Ort</li>
-      <li><b>Telefonassistent</b>eine KI, 1.000 Minuten im Monat, ab Januar 2027</li>
-    </ul>
-  </div>
+  <figure class="beitrag" data-ui role="img" aria-label="Beispiel eines Instagram-Beitrags: Foto aus dem Betrieb, ein kurzer Text und der Hinweis, dass der Text ein geprüfter KI-Entwurf ist.">
+    <div aria-hidden="true">
+      <div class="beitrag__kopf"><span class="rund" data-f="kurz">BM</span><span><b data-f="name">Blumen Muster</b><small data-f="ort">Mörfelden-Walldorf</small></span></div>
+      <img data-f-src="post" src="../assets/medien/post-laden.jpg" alt="" width="600" height="600" loading="lazy">
+      <div class="beitrag__leiste"><svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 8 2.3c0 5.9-8 10.6-8 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.5L3.5 20.5l1.4-4.6a8.4 8.4 0 1 1 15.6-4.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+      <p class="beitrag__text"><b data-f="name">Blumen Muster</b> <span data-f="posttext">Frische Sträuße sind da. Heute bis 18:30 Uhr geöffnet.</span></p>
+      <p class="beitrag__ki">Text: KI-Entwurf, von uns geprüft, von Ihnen freigegeben.</p>
+    </div>
+    <span class="beispiel">Beispiel</span>
+  </figure>
 </section>
 
 <section class="preise" id="preise" aria-labelledby="preise-titel">
   <div class="preise__kopf" data-auftritt>
-    <h2 id="preise-titel">Preise</h2>
-    <img src="../assets/medien/schaltknauf.jpg" alt="Schalthebel eines älteren Autos, Nahaufnahme in einer Werkstatt" width="1920" height="1280" loading="lazy">
+    <h2 id="preise-titel">Preise für Ihre Branche</h2>
+    <p>Gleiche Arbeit, gleicher Preis. Was drin ist, passt zu Ihrem Betrieb.</p>
   </div>
-  <div class="karte-preise" data-auftritt>
-    <article class="paket">
-      <h3>Werkstatt Sichtbar</h3>
-      <p class="fuer">Für Werkstätten, die bei Google vollständig und richtig dastehen wollen.</p>
-      <ul class="posten">
-        <li class="haupt"><span>Im Monat</span><b>299&nbsp;€</b></li>
-        <li><span>Einrichtung, einmalig</span><b>890&nbsp;€</b></li>
-        <li><span>Mindestlaufzeit</span><b>3 Monate</b></li>
-        <li><span>Fertig</span><b>nach 2 Wochen</b></li>
-      </ul>
-      <h4>Enthalten</h4>
-      <ul class="inhalt"><li>Google-Eintrag</li><li>Bewertungs-System mit QR-Aufsteller</li><li>Einheitliche Einträge</li><li>KI-Sichtbarkeit</li><li>Monatsbericht</li></ul>
+  <div class="reiter" role="tablist" aria-label="Branche wählen" data-reiter hidden>
+    <button class="chip" type="button" role="tab" id="tab-kfz" aria-controls="preis-kfz" aria-selected="true" data-branche="kfz">Kfz-Betriebe</button>
+    <button class="chip" type="button" role="tab" id="tab-handwerk" aria-controls="preis-handwerk" aria-selected="false" tabindex="-1" data-branche="handwerk">Handwerk</button>
+    <button class="chip" type="button" role="tab" id="tab-gastro" aria-controls="preis-gastro" aria-selected="false" tabindex="-1" data-branche="gastro">Café &amp; Restaurant</button>
+    <button class="chip" type="button" role="tab" id="tab-salon" aria-controls="preis-salon" aria-selected="false" tabindex="-1" data-branche="salon">Friseur &amp; Kosmetik</button>
+    <button class="chip" type="button" role="tab" id="tab-andere" aria-controls="preis-andere" aria-selected="false" tabindex="-1" data-branche="andere">Andere Branchen</button>
+  </div>
+  <div class="tafeln">
+    <article class="tafel" id="preis-kfz" aria-labelledby="tafel-kfz">
+      <img class="tafel__bild" src="../assets/medien/schaltknauf.jpg" alt="Schalthebel in einem älteren Auto, Nahaufnahme" width="1920" height="1280" loading="lazy">
+      <div class="tafel__inhalt">
+        <h3 id="tafel-kfz">Kfz-Betriebe</h3>
+        <p class="tafel__fuer">Werkstätten, Reifendienste, Lackierer, Autoglas.</p>
+        <div class="pakete">
+          <div class="paket">
+            <h4>Werkstatt Sichtbar</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>299&nbsp;€</b></li><li><span>Einrichtung</span><b>890&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>3 Monate</b></li></ul>
+            <ul class="inhalt"><li>Google-Eintrag</li><li>Bewertungen mit QR-Aufsteller</li><li>Einträge in Verzeichnissen</li><li>KI-Suche</li><li>Monatsbericht</li></ul>
+          </div>
+          <div class="paket">
+            <h4>Werkstatt Komplett</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>499&nbsp;€</b></li><li><span>Einrichtung</span><b>1.490&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>6 Monate</b></li></ul>
+            <ul class="inhalt"><li>Alles aus Sichtbar</li><li>Website mit Terminanfrage</li><li>20 Fotos vor Ort</li><li>Telefon-KI, ab Januar 2027</li></ul>
+          </div>
+        </div>
+        <div class="einmalig"><p><b>Ohne Monatsvertrag:</b> Google-Eintrag einrichten. Danach pflegen Sie ihn selbst.</p><p class="einmalig__preis">ab 390&nbsp;€</p></div>
+        <h4 class="dazu__titel">Dazu buchbar</h4>
+        <ul class="dazu"><li><span>Social Media, 8 Beiträge</span><b>249&nbsp;€ im Monat</b></li><li><span>Reel, ein kurzes Video</span><b>ab 290&nbsp;€</b></li><li><span>Stellenanzeige mit Karriereseite</span><b>ab 490&nbsp;€</b></li></ul>
+      </div>
     </article>
-    <article class="paket">
-      <h3>Werkstatt Komplett</h3>
-      <p class="fuer">Für Werkstätten, bei denen kein Anruf mehr verloren gehen soll.</p>
-      <ul class="posten">
-        <li class="haupt"><span>Im Monat</span><b>499&nbsp;€</b></li>
-        <li><span>Einrichtung, einmalig</span><b>1.490&nbsp;€</b></li>
-        <li><span>Mindestlaufzeit</span><b>6 Monate</b></li>
-        <li><span>Fertig</span><b>nach 4 Wochen</b></li>
-      </ul>
-      <h4>Enthalten</h4>
-      <ul class="inhalt"><li>Alles aus Werkstatt Sichtbar</li><li>Website mit Terminanfrage</li><li>20 Fotos vor Ort</li><li>Telefonassistent (KI) mit 1.000 Minuten, ab Januar 2027</li></ul>
+    <article class="tafel" id="preis-handwerk" aria-labelledby="tafel-handwerk">
+      <img class="tafel__bild" src="../assets/medien/handwerk-tafel.jpg" alt="Elektriker auf einer Leiter verlegt Leitungen unter der Decke" width="800" height="1000" loading="lazy">
+      <div class="tafel__inhalt">
+        <h3 id="tafel-handwerk">Handwerk</h3>
+        <p class="tafel__fuer">Elektro, Sanitär, Maler, Fliesen, Dach.</p>
+        <div class="pakete">
+          <div class="paket">
+            <h4>Handwerk Sichtbar</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>299&nbsp;€</b></li><li><span>Einrichtung</span><b>890&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>3 Monate</b></li></ul>
+            <ul class="inhalt"><li>Google-Eintrag</li><li>Bewertungen mit QR-Aufsteller</li><li>Einträge in Verzeichnissen</li><li>KI-Suche</li><li>Monatsbericht</li></ul>
+          </div>
+          <div class="paket">
+            <h4>Handwerk Komplett</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>499&nbsp;€</b></li><li><span>Einrichtung</span><b>1.490&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>6 Monate</b></li></ul>
+            <ul class="inhalt"><li>Alles aus Sichtbar</li><li>Website mit Anfrage und Foto-Upload</li><li>20 Fotos vor Ort</li><li>Telefon-KI, ab Januar 2027</li></ul>
+          </div>
+        </div>
+        <div class="einmalig"><p><b>Ohne Monatsvertrag:</b> „Leute finden“. Website, Stellenanzeige mit Karriereseite und ein Recruiting-Reel.</p><p class="einmalig__preis">ab 1.770&nbsp;€</p></div>
+        <h4 class="dazu__titel">Dazu buchbar</h4>
+        <ul class="dazu"><li><span>Social Media, 8 Beiträge</span><b>249&nbsp;€ im Monat</b></li><li><span>Fotos vor Ort, 20 Bilder</span><b>ab 190&nbsp;€</b></li><li><span>Flyer</span><b>ab 190&nbsp;€</b></li></ul>
+      </div>
+    </article>
+    <article class="tafel" id="preis-gastro" aria-labelledby="tafel-gastro">
+      <img class="tafel__bild" src="../assets/medien/gastro-tafel.jpg" alt="Café mit Holztischen, Hockern und großen Fenstern" width="800" height="1000" loading="lazy">
+      <div class="tafel__inhalt">
+        <h3 id="tafel-gastro">Café &amp; Restaurant</h3>
+        <p class="tafel__fuer">Cafés, Restaurants, Imbisse, Bäckereien.</p>
+        <div class="pakete">
+          <div class="paket">
+            <h4>Gastro Sichtbar</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>299&nbsp;€</b></li><li><span>Einrichtung</span><b>890&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>3 Monate</b></li></ul>
+            <ul class="inhalt"><li>Google-Eintrag</li><li>Bewertungen mit QR-Aufsteller</li><li>Einträge in Verzeichnissen</li><li>KI-Suche</li><li>Monatsbericht</li></ul>
+          </div>
+          <div class="paket">
+            <h4>Gastro Komplett</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>499&nbsp;€</b></li><li><span>Einrichtung</span><b>1.490&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>6 Monate</b></li></ul>
+            <ul class="inhalt"><li>Alles aus Sichtbar</li><li>Website mit Speisekarte und Reservierungsanfrage</li><li>20 Fotos vor Ort</li><li>Telefon-KI, ab Januar 2027</li></ul>
+          </div>
+        </div>
+        <div class="einmalig"><p><b>Ohne Monatsvertrag:</b> „Gastro-Start“. Google-Eintrag, zweisprachige Speisekarte, QR-Speisekarte und zwei Reels.</p><p class="einmalig__preis">ab 1.550&nbsp;€</p></div>
+        <h4 class="dazu__titel">Dazu buchbar</h4>
+        <ul class="dazu"><li><span>Social Media, 8 Beiträge</span><b>249&nbsp;€ im Monat</b></li><li><span>Speisekarte auf dem Bildschirm</span><b>ab 390&nbsp;€</b></li><li><span>Gutscheine und Stempelkarten</span><b>ab 150&nbsp;€</b></li></ul>
+      </div>
+    </article>
+    <article class="tafel" id="preis-salon" aria-labelledby="tafel-salon">
+      <img class="tafel__bild" src="../assets/medien/salon-tafel.jpg" alt="Werkzeugtasche mit Scheren, Kämmen und Haarklammern" width="800" height="1000" loading="lazy">
+      <div class="tafel__inhalt">
+        <h3 id="tafel-salon">Friseur &amp; Kosmetik</h3>
+        <p class="tafel__fuer">Friseure, Barbiere, Kosmetik, Nagelstudios.</p>
+        <div class="pakete">
+          <div class="paket">
+            <h4>Salon Sichtbar</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>299&nbsp;€</b></li><li><span>Einrichtung</span><b>890&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>3 Monate</b></li></ul>
+            <ul class="inhalt"><li>Google-Eintrag</li><li>Bewertungen mit QR-Aufsteller</li><li>Einträge in Verzeichnissen</li><li>KI-Suche</li><li>Monatsbericht</li></ul>
+          </div>
+          <div class="paket">
+            <h4>Salon Komplett</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>499&nbsp;€</b></li><li><span>Einrichtung</span><b>1.490&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>6 Monate</b></li></ul>
+            <ul class="inhalt"><li>Alles aus Sichtbar</li><li>Website mit Online-Terminanfrage</li><li>20 Fotos vor Ort</li><li>Telefon-KI, ab Januar 2027</li></ul>
+          </div>
+        </div>
+        <div class="einmalig"><p><b>Ohne Monatsvertrag:</b> „Termin und Stimme“. Online-Terminanfrage, Google-Eintrag, Bewertungs-Aufsteller und ein Reel.</p><p class="einmalig__preis">ab 1.019&nbsp;€</p></div>
+        <h4 class="dazu__titel">Dazu buchbar</h4>
+        <ul class="dazu"><li><span>Social Media, 8 Beiträge</span><b>249&nbsp;€ im Monat</b></li><li><span>Terminerinnerung per SMS, dazu 19&nbsp;€ im Monat</span><b>ab 290&nbsp;€</b></li><li><span>Gutscheine</span><b>ab 150&nbsp;€</b></li></ul>
+      </div>
+    </article>
+    <article class="tafel" id="preis-andere" aria-labelledby="tafel-andere">
+      <img class="tafel__bild" src="../assets/medien/laden-tafel.jpg" alt="Glühbirne über weißen Blumen in einem Schaufenster am Abend" width="800" height="1000" loading="lazy">
+      <div class="tafel__inhalt">
+        <h3 id="tafel-andere">Andere Branchen</h3>
+        <p class="tafel__fuer">Läden, Fahrschulen, Studios, Reinigungen und mehr.</p>
+        <div class="pakete">
+          <div class="paket">
+            <h4>Sichtbar</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>299&nbsp;€</b></li><li><span>Einrichtung</span><b>890&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>3 Monate</b></li></ul>
+            <ul class="inhalt"><li>Google-Eintrag</li><li>Bewertungen mit QR-Aufsteller</li><li>Einträge in Verzeichnissen</li><li>KI-Suche</li><li>Monatsbericht</li></ul>
+          </div>
+          <div class="paket">
+            <h4>Komplett</h4>
+            <ul class="posten"><li class="haupt"><span>Im Monat</span><b>499&nbsp;€</b></li><li><span>Einrichtung</span><b>1.490&nbsp;€</b></li><li><span>Mindestlaufzeit</span><b>6 Monate</b></li></ul>
+            <ul class="inhalt"><li>Alles aus Sichtbar</li><li>Website mit Anfrage</li><li>20 Fotos vor Ort</li><li>Telefon-KI, ab Januar 2027</li></ul>
+          </div>
+        </div>
+        <div class="einmalig"><p><b>Ohne Monatsvertrag:</b> Google-Eintrag einrichten. Danach pflegen Sie ihn selbst.</p><p class="einmalig__preis">ab 390&nbsp;€</p></div>
+        <h4 class="dazu__titel">Dazu buchbar</h4>
+        <ul class="dazu"><li><span>Social Media, 8 Beiträge</span><b>249&nbsp;€ im Monat</b></li><li><span>Fotos vor Ort, 20 Bilder</span><b>ab 190&nbsp;€</b></li><li><span>Flyer</span><b>ab 190&nbsp;€</b></li></ul>
+      </div>
     </article>
   </div>
-  <p class="preise__fuss">Alle Preise netto, dazu 19&nbsp;% Umsatzsteuer. Rabatte gibt es nicht, dafür zahlt jeder Betrieb dasselbe. Google-Eintrag, Einträge, Texte und Fotos gehören Ihnen, auch wenn Sie kündigen.</p>
+  <p class="preise__fuss">Alle Preise netto, zuzüglich 19&nbsp;% Umsatzsteuer. Was wir für Sie anlegen, gehört Ihnen.</p>
 </section>
 
 <section class="wir" id="wir" aria-labelledby="wir-titel">
@@ -467,22 +625,22 @@ h1,h2,h3{margin:0;font-weight:400}
     <div class="portrait" role="img" aria-label="Platz für ein Foto von Ahmet"><p><b>Foto von Ahmet</b>folgt, nach der Fotoliste</p></div>
   </div>
   <div class="wir__rechts" data-auftritt>
-    <div><h3>Wir kommen vorbei.</h3><p>Wir sind zu zweit, sitzen in Mörfelden-Walldorf und kommen selbst vorbei. An Ihrer Theke zeigen wir Ihnen, wie Ihre Werkstatt im Netz dasteht. Einträge, Website und Technik macht Ahmet.</p></div>
-    <div><h3>Kein Callcenter.</h3><p>Sie bekommen ständig Anrufe von „Google-Partnern“? Glauben wir sofort. Bei uns steht jemand persönlich vor Ihnen, und die Auswertung behalten Sie so oder so.</p></div>
+    <div><h3>Wir kommen vorbei.</h3><p>Zu zweit aus Mörfelden-Walldorf. Wir zeigen Ihnen vor Ort, wie Ihr Betrieb im Netz dasteht.</p></div>
+    <div><h3>Kein Callcenter.</h3><p>Statt angeblicher Google-Partner am Telefon steht jemand vor Ihnen, den Sie kennen. Die Auswertung behalten Sie so oder so.</p></div>
     <a class="knopf" href="#pruefen">Kostenlos prüfen</a>
   </div>
 </section>
 
 <section class="pruefen" id="pruefen" aria-labelledby="pruefen-titel">
   <div class="pruefen__text">
-  <h2 id="pruefen-titel">Wie steht Ihre Werkstatt da?</h2>
-  <p>Geben Sie Namen und Ort ein. Nach etwa zwei Minuten sehen Sie, was bei Google fehlt und was schon stimmt.</p>
-  <form class="formular" data-check>
-    <label><span class="nur-leser">Name und Ort Ihrer Werkstatt</span><input name="q" type="text" autocomplete="organization" placeholder="z. B. Autoservice Muster, Raunheim"></label>
-    <button class="knopf" type="submit">Kostenlos prüfen</button>
-  </form>
-  <small>Kostenlos und ohne Anmeldung.</small>
-  <p class="check-hinweis" data-check-hinweis hidden>Im Entwurf noch ohne Funktion. Auf der fertigen Website startet hier die echte Prüfung.</p>
+    <h2 id="pruefen-titel">Wie steht Ihr Betrieb da?</h2>
+    <p>Name und Ort eingeben. In etwa zwei Minuten sehen Sie, was bei Google fehlt.</p>
+    <form class="formular" data-check>
+      <label><span class="nur-leser">Name und Ort Ihres Betriebs</span><input name="q" type="text" autocomplete="organization" placeholder="z. B. Blumen Muster, Mörfelden" data-f-ph="platzhalter"></label>
+      <button class="knopf" type="submit">Kostenlos prüfen</button>
+    </form>
+    <small>Kostenlos und ohne Anmeldung.</small>
+    <p class="check-hinweis" data-check-hinweis hidden>Im Entwurf noch ohne Funktion. Auf der fertigen Website startet hier die echte Prüfung.</p>
   </div>
   <div class="auswertung" data-ui role="img" aria-label="Beispiel einer Auswertung: drei Punkte fehlen oder sind offen, zwei stimmen schon.">
     <div aria-hidden="true">
@@ -506,8 +664,9 @@ h1,h2,h3{margin:0;font-weight:400}
     <nav aria-label="Fußnavigation"><a href="#leistungen">Leistungen</a><a href="#preise">Preise</a><a href="#wir">Über uns</a><a href="#">Blog</a><a href="#">Impressum</a></nav>
     <p>2026 · <a href="#" style="color:inherit">Datenschutz</a></p>
   </div>
-  <p class="nachweis">Bilder: „Car repair in an auto shop …“ und „Car gear shift in an old vehicle interior …“ von Shixart1985, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; Video: „Yokota Auto Hobby Shop“, U.S. Air Force, gemeinfrei; alle über Wikimedia Commons. Platzhalter, bis eigene Fotos da sind. <a href="../index.html">Zurück zur Übersicht</a></p>
+  <p class="nachweis"><a href="bildnachweis.html">Bildnachweis</a><a href="../index.html">Zurück zur Übersicht</a></p>
 </footer>
 <script src="../assets/entwurf.js" defer></script>
+<script src="branche.js" defer></script>
 </body>
 </html>
