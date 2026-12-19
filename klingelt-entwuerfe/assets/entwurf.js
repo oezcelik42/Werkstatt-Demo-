@@ -72,6 +72,16 @@
     setTimeout(() => k.classList.remove('glimmt'), 520);
   });
 
+  // Das Logo klingelt kurz, auch beim Antippen mit dem Finger (Maus und Tastatur regelt das CSS).
+  document.addEventListener('pointerdown', (e) => {
+    const m = e.target.closest('[data-klingeln]');
+    if (!m || ruhig) return;
+    m.classList.remove('klingelt');
+    void m.offsetWidth;
+    m.classList.add('klingelt');
+    setTimeout(() => m.classList.remove('klingelt'), 800);
+  });
+
   // Vorher-nachher-Regler.
   document.querySelectorAll('[data-vergleich]').forEach((v) => {
     const regler = v.querySelector('input[type="range"]');

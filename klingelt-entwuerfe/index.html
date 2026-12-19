@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Ortsbekannt Website-Entwürfe</title>
+<title>Klingelt Website-Entwürfe</title>
+<link rel="icon" href="assets/marke/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/marke/apple-touch-icon.png">
 <style>
 @font-face{font-family:"Sofia Sans";src:url(assets/fonts/sofia-sans-latin-wght-normal.woff2) format("woff2-variations");font-weight:1 1000;font-display:swap}
 @font-face{font-family:"Sofia Sans Condensed";src:url(assets/fonts/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2-variations");font-weight:1 1000;font-display:swap}
@@ -30,7 +32,8 @@ p a{color:inherit;text-underline-offset:.18em}
 .vorschau a:active .geraet{transform:translateY(-2px) scale(.98)}
 .vorschau .name{display:flex;align-items:baseline;gap:.4em;margin-top:10px;font-weight:700}
 .vorschau b{font:800 1.15em/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
-.marke{font:800 20px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.marke{display:inline-flex;padding:8px 10px;background:#ffc93c;color:#121214}
+.marke svg{display:block;height:24px;width:auto;aspect-ratio:3.551;fill:currentColor}
 .kopf h1{margin-top:clamp(28px,4vw,48px);font:800 clamp(2.4rem,1.5rem + 3.6vw,4.4rem)/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-transform:uppercase;max-width:16ch}
 .kopf .lead{margin-top:20px;max-width:60ch;font-size:clamp(1.1rem,1rem + .4vw,1.3rem);line-height:1.45}
 .stand{margin-top:14px;max-width:70ch;color:var(--soft);font-size:15px}
@@ -63,7 +66,7 @@ p a{color:inherit;text-underline-offset:.18em}
 .geraet--handy img{border-radius:clamp(10px,1.1vw,16px)}
 .bilder figcaption{margin-top:6px;font-size:14px;opacity:.78}
 
-#a{--rahmen:#2b2822;--g:#0d0c0a;--t:#ecebe8;--a:#e3a548;--at:#1b1306;--f:#1c1a15;--f2:#3a362e}
+#a{--rahmen:#2b2822;--g:#0d0c0a;--t:#ecebe8;--a:#ffc93c;--at:#121214;--f:#1c1a15;--f2:#3a362e}
 #a h2 span.name{font:400 1.15em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
 #b{--rahmen:#121314;--g:#f2f2f0;--t:#121314;--a:#1e4ed8;--at:#fff;--f:#e3e3df;--f2:#c9c9c4}
 #b h2 span.name{font:780 1em/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
@@ -105,10 +108,10 @@ p a{color:inherit;text-underline-offset:.18em}
 <header class="band kopf">
   <div class="innen">
     <div data-auftritt>
-    <p class="marke">Ortsbekannt</p>
+    <p class="marke"><svg viewBox="0 0 689.7 194.2" role="img" aria-label="Klingelt"><path d="M0 151H41.6V116.4L59.7 94.2L93.7 151H141.3L86.5 66L138.5 2H90.4L60.8 40.3C54.4 48.6 48 56.8 41.6 65.1V2H0V151ZM178.6 2H138.6V151H178.6V2ZM184.6 151H224.6V45.4H184.6V151ZM270.5 95C270.5 82.8 275.8 76.8 285.2 76.8C294.6 76.8 299.9 82.8 299.9 93.4V151H339.9V84.4C339.9 59 327.8 43 304.3 43C287.7 43 277 50.9 270 63V45.4H230.5V151H270.5V95ZM400.4 194.2C436.1 194.2 456.6 178.8 456.6 143.4V45.4H416.8V59.6H416.7C410.4 49.1 400.7 43 387 43C360.5 43 341.8 65.7 341.8 96.8C341.8 127.3 359.7 149.4 387.4 149.4C401.2 149.4 411.9 144 416.8 131.5H416.9V147.8C416.9 160.6 411.5 166.8 400.4 166.8C391.7 166.8 386.2 163.3 384.8 158.2H347C350.3 178.4 365.2 194.2 400.4 194.2ZM399.3 118.8C388.4 118.8 382.2 109.9 382.2 96C382.2 82.2 388.4 73.4 399.3 73.4C410.2 73.4 418 82.2 418 96C418 109.9 410.2 118.8 399.3 118.8ZM514.7 153.4C542.5 153.4 564.9 138.1 568.8 116.5H533.4C531.2 122.2 524.8 125.6 516.3 125.6C504.7 125.6 497.7 119 497.4 107.8H569.2V97.1C569.2 65.4 546.3 43 513.9 43C481.5 43 458.6 65.9 458.6 98.2C458.6 130.5 481.8 153.4 514.7 153.4ZM497.7 85.4C499.1 76.7 505.3 71.6 515 71.6C524.7 71.6 530.9 76.7 532.3 85.4H497.7ZM610.7 2H570.7V151H610.7V2ZM689.7 45.4H667.9V16.6H627.9V45.4H610.1V75.8H627.9V119.4C627.9 141.4 640 151 667.7 151H689.7V120.6H677.1C669.8 120.6 667.9 118.7 667.9 112.4V75.8H689.7V45.4ZM223.6 19C223.6 29.49 215.09 38 204.6 38C194.11 38 185.6 29.49 185.6 19C185.6 8.51 194.11 0 204.6 0C215.09 0 223.6 8.51 223.6 19Z"/></svg></p>
     <h1>Entwurf A für alle Branchen</h1>
-    <p class="lead">Ihr habt A gewählt. Jetzt passt die Seite auch zu Handwerkern, Cafés, Salons und Läden: Wer oben seine Branche antippt, sieht passende Beispiele und Preise. B und C bleiben zum Vergleich hier, zeigen aber noch den alten Werkstatt-Stand.</p>
-    <p class="stand">Arbeitsstand vom 18.12.2026. Alle Fotos sind Platzhalter, bis eure eigenen da sind. Ganz unten in jedem Entwurf geht es zurück hierher.</p>
+    <p class="lead">Ihr habt A gewählt, und der Name ist jetzt Klingelt. Die Seite passt zu Werkstätten, Handwerkern, Cafés, Salons und Läden: Wer oben seine Branche antippt, sieht passende Beispiele und Preise. B und C bleiben zum Vergleich hier, zeigen aber noch den alten Werkstatt-Stand.</p>
+    <p class="stand">Arbeitsstand vom 19.12.2026. Alle Fotos sind Platzhalter, bis eure eigenen da sind. Ganz unten in jedem Entwurf geht es zurück hierher.</p>
     <p class="sprung"><a href="#wahl">Was noch offen ist</a></p>
     </div>
     <ul class="vorschau" aria-label="Die drei Entwürfe am Handy" data-auftritt>
@@ -206,8 +209,9 @@ p a{color:inherit;text-underline-offset:.18em}
   <div class="innen" data-auftritt>
     <h2 id="wahl-titel">Was noch offen ist</h2>
     <div>
+      <p>Im Logo steht „Aus Frankfurt · für Rhein-Main“, auf der Seite „aus Mörfelden-Walldorf“. Sagt mir, was stimmt. Bis dahin zeigt die Seite das Logo ohne diese Zeile.</p>
       <p>Die Preise je Branche sind mein Vorschlag. Bestätigt oder ändert vor allem Social Media für 249 € im Monat, die Paketnamen wie „Gastro Sichtbar“ und die Angebote ohne Monatsvertrag, etwa „Gastro-Start“ ab 1.550 €.</p>
-      <p>Social Media steht noch nicht im Produkthandbuch. Bevor wir es verkaufen, braucht es dort Umfang und Ablauf, sonst bieten wir etwas an, das wir noch nicht liefern können. Außerdem fehlen Telefonnummer, Domain, eure Fotos und das Impressum.</p>
+      <p>Social Media steht noch nicht im Produkthandbuch. Bevor wir es verkaufen, braucht es dort Umfang und Ablauf, sonst bieten wir etwas an, das wir noch nicht liefern können. Außerdem fehlen Telefonnummer, Domain, eure Fotos und das Impressum. Die Domain klingelt.de gehört schon jemandem und wird auf einem Marktplatz zum Kauf angeboten.</p>
     </div>
   </div>
 </section>

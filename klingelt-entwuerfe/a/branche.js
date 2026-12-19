@@ -2,7 +2,7 @@
 // Ohne JavaScript bleibt alles lesbar: Die Chips springen dann zu den Preisen, alle Preistafeln stehen untereinander.
 (() => {
   const MEDIEN = '../assets/medien/';
-  const SPEICHER = 'ortsbekannt-branche';
+  const SPEICHER = 'klingelt-branche';
   const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const ICONS = {
