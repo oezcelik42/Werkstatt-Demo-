@@ -10,6 +10,15 @@ Demo-Website einer erfundenen Kfz-Meisterwerkstatt in Rüsselsheim.
 - Die Seite trägt `noindex` und erscheint nicht bei Google.
 - Schriften: Libre Franklin und Source Serif 4 unter der SIL Open Font License, siehe `fonts/OFL.txt`.
 
+## Klingelt: neue Fassung
+
+Vorschau der neuen Agentur-Website: <https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/>
+
+- Fertig gebaute Seiten (Astro). Der Quelltext liegt im privaten Arbeits-Repo, hier nichts von Hand ändern.
+- Jede Seite trägt `noindex`. Formular und Online-Prüfung verschicken in der Vorschau nichts und sagen das auch.
+- Betriebe, Namen und Anrufe sind erfunden. Die Telefonnummern stammen aus dem Block, den die Bundesnetzagentur für Film und Medien freihält.
+- Klingel, Theken und Handys sind eigene 3D-Bilder. Quellen und Lizenzen: `klingelt/bildnachweis/`.
+
 ## Klingelt: Entwürfe
 
 Entwürfe für die Agentur-Website, Übersicht: <https://oezcelik42.github.io/Werkstatt-Demo-/klingelt-entwuerfe/>

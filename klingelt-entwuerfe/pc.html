@@ -16,7 +16,7 @@ body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(
 .zurueck{display:inline-flex;align-items:center;gap:.45em;min-height:44px;padding:0 12px;margin-left:-12px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700;transition:background-color .2s}
 .zurueck:hover,.zurueck:focus-visible{background:var(--surface);outline:none}
 .zurueck svg{width:16px;height:16px}
-.wahl{display:flex;gap:6px}
+.wahl{display:flex;flex-wrap:wrap;gap:6px}
 .wahl button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:700 16px/1 "Sofia Sans",sans-serif;cursor:pointer;transition:box-shadow .3s,background-color .2s}
 .wahl button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .wahl button:hover,.wahl button:focus-visible{box-shadow:0 0 0 4px rgba(236,235,232,.16);outline:none} /* taste-skill-ignore: Ring nur bei Hover und Fokus */
@@ -32,7 +32,8 @@ body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(
 <header class="leiste">
   <a class="zurueck" href="index.html"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 4.5 3.5 10 9 15.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Übersicht</a>
   <div class="wahl" role="group" aria-label="Entwurf wählen">
-    <button type="button" data-e="a" aria-pressed="true">A Nachtlicht</button>
+    <button type="button" data-e="neu" aria-pressed="true">Neu</button>
+    <button type="button" data-e="a" aria-pressed="false">A Nachtlicht</button>
     <button type="button" data-e="b" aria-pressed="false">B Klartext</button>
     <button type="button" data-e="c" aria-pressed="false">C Prüfstand</button>
   </div>
@@ -40,7 +41,7 @@ body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(
   <p class="tipp">Hältst du das Handy quer, wird die Ansicht größer.</p>
 </header>
 <main class="buehne" id="buehne">
-  <iframe id="ansicht" src="a/index.html" title="Entwurf in PC-Breite"></iframe>
+  <iframe id="ansicht" src="../klingelt/" title="Entwurf in PC-Breite"></iframe>
 </main>
 <script>
 {
@@ -54,15 +55,18 @@ body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(
     const w = buehne.clientWidth, h = buehne.clientHeight;
     if (!w || !h) return;
     const s = Math.min(1, w / W);
-    rahmen.style.height = Math.ceil(h / s) + 'px';
+    // Am hochkant gehaltenen Handy bleibt es ein PC-Fenster (1440 × 900) statt eines Turms.
+    const hoehe = Math.min(Math.ceil(h / s), h > w ? 900 : Infinity);
+    rahmen.style.height = hoehe + 'px';
+    rahmen.style.top = Math.max(0, Math.round((h - hoehe * s) * 0.4)) + 'px';
     rahmen.style.left = Math.round((w - W * s) / 2) + 'px';
     rahmen.style.transform = `scale(${s})`;
     breite.textContent = s < 1 ? `1440 px breit, auf ${Math.round(s * 100)} % verkleinert` : '1440 px breit, Originalgröße';
   };
   const zeige = (e) => {
-    if (!['a', 'b', 'c'].includes(e)) e = 'a';
+    if (!['neu', 'a', 'b', 'c'].includes(e)) e = 'neu';
     knoepfe.forEach((k) => k.setAttribute('aria-pressed', String(k.dataset.e === e)));
-    const ziel = e + '/index.html';
+    const ziel = e === 'neu' ? '../klingelt/' : e + '/index.html';
     if (!rahmen.getAttribute('src').endsWith(ziel)) rahmen.src = ziel;
   };
   const beobachter = new ResizeObserver(passen);

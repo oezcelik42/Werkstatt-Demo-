@@ -1,0 +1,42 @@
+# Klingelt
+
+> Klingelt aus Mörfelden-Walldorf nimmt kleinen Betrieben in Rhein-Main Arbeit ab: ein Telefonassistent für verpasste Anrufe, dazu Google-Eintrag, Bewertungen und Website. Feste Preise, kostenloser Kurz-Check.
+
+Sitz: 64546 Mörfelden-Walldorf, Kreis Groß-Gerau. Wir arbeiten in Mörfelden-Walldorf, Langen, Raunheim, Groß-Gerau, Kelsterbach, Rüsselsheim und Umgebung.
+Kontakt: Formular https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/kontakt/.
+Der Telefonassistent läuft bei den ersten Kunden ab Januar 2027.
+Plätze bei Google und Nennungen in KI-Antworten kann niemand garantieren, auch wir nicht.
+
+## Leistungen
+
+- [Telefonassistent](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/leistungen/telefonassistent/): Nimmt 15 bis 20 Sekunden lang niemand ab, geht ein KI-Assistent ans Telefon. Er sagt, dass er eine KI ist, schreibt das Anliegen auf und schickt Ihnen den Zettel aufs Handy. Preis: im Paket Komplett, 499 € im Monat.
+- [Google-Eintrag](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/leistungen/google-eintrag/): Wir richten Ihren Google-Eintrag vollständig ein und halten ihn aktuell: Kategorie, Leistungen, Feiertage, echte Fotos. Zweimal pro Woche sehen wir nach. Preis: einzeln ab 390 €.
+- [Bewertungen](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/leistungen/bewertungen/): Ein Aufsteller für die Theke, ein Satz für Ihr Team und eine Antwort auf jede Bewertung binnen zwei Werktagen. Nach Googles Regeln, ohne gekaufte Sterne. Preis: einzeln ab 149 €.
+- [Website](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/leistungen/website/): Eine schnelle Website fürs Handy mit bis zu fünf Seiten, Anruf-Knopf oben und einem Formular für Anfragen. Ohne Cookie-Banner, die Domain gehört Ihnen. Preis: einzeln ab 890 €, dann 29 € im Monat.
+- [KI-Suche](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/leistungen/ki-suche/): Wir sorgen dafür, dass ChatGPT, Gemini und Co. Ihren Betrieb kennen und richtig beschreiben: gleiche Daten überall, klare Antworten auf der Website, jeden Monat ein Test. Preis: einzeln ab 290 €.
+- [Social Media](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/leistungen/social-media/): Sie fotografieren mit dem Handy, was im Betrieb passiert. Wir machen daraus acht Beiträge im Monat für Instagram, Facebook und Ihren Google-Eintrag. Preis: 249 € im Monat.
+
+## Pakete (netto, zuzüglich 19 % Umsatzsteuer)
+
+- Sichtbar: 299 € im Monat, 890 € Einrichtung, mindestens 3 Monate. Damit man Sie bei Google findet.
+- Komplett: 499 € im Monat, 1.490 € Einrichtung, mindestens 6 Monate. Dazu Telefon und Website.
+- Alle Preise: https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/preise/
+
+## Für wen
+
+- [Kfz-Werkstatt](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/kfz-werkstatt/): Kein verpasster Anruf mehr, während Sie unterm Auto liegen: Telefonassistent, Google-Eintrag, Bewertungen und Website für Werkstätten in Rhein-Main.
+- [Handwerk](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/handwerk/): Für Elektro, Sanitär, Maler und Dach in Rhein-Main: Telefonassistent, Website mit Anfrageformular und eine Karriereseite, die zeigt, wie es bei Ihnen ist.
+- [Café & Restaurant](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/cafe-restaurant/): Für Cafés und Restaurants in Rhein-Main: Speisekarte per QR-Code, Google-Eintrag, Bewertungen und ein Telefonassistent, der Tischwünsche aufschreibt.
+- [Friseur & Kosmetik](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/friseur-kosmetik/): Für Friseure, Barbiere und Kosmetik in Rhein-Main: Terminanfrage online, Google-Eintrag, Bewertungen und ein Telefonassistent, der Terminwünsche aufschreibt.
+
+## Weitere Seiten
+
+- [Betrieb online prüfen](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/check/): kostenlos, sieht sich Google-Eintrag und Website an
+- [Beispiele](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/beispiele/): vier Muster-Websites für eine erfundene Werkstatt
+- [Über uns](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/ueber-uns/)
+
+## Blog
+
+- [Warum Google genau diese drei zeigt](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/blog/drei-betriebe-auf-der-karte/): Wer „Werkstatt in der Nähe“ sucht, sieht eine Karte mit drei Betrieben. Was Google dafür auswertet, was Sie beeinflussen können und was nicht.
+- [Was ChatGPT über Ihre Werkstatt weiß](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/blog/was-ki-ueber-ihre-werkstatt-weiss/): Wer eine KI nach einer Werkstatt fragt, bekommt zwei, drei Namen. Woher ChatGPT und Co. ihr Wissen haben, wie Sie es selbst testen und was Sie tun können.
+- [Bewertungen: was erlaubt ist](https://oezcelik42.github.io/Werkstatt-Demo-/klingelt/blog/bewertungen-was-erlaubt-ist/): Wie Sie mehr echte Google-Bewertungen bekommen, ohne gegen Googles Regeln oder das Wettbewerbsrecht zu verstoßen. Mit einer Beispiel-Antwort auf Kritik.

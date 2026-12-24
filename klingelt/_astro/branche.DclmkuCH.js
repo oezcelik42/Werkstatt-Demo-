@@ -1,0 +1,1 @@
+var e=`klingelt-branche`;function t(){try{return sessionStorage.getItem(e)}catch{return null}}function n(t,n){try{sessionStorage.setItem(e,t)}catch{}document.dispatchEvent(new CustomEvent(`branche`,{detail:{id:t,quelle:n}}))}function r(e){document.addEventListener(`branche`,t=>{let n=t.detail;e(n.id,n.quelle)})}export{t as n,n as r,r as t};
